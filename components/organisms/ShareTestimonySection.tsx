@@ -11,7 +11,7 @@ type Status = "idle" | "sending" | "sent" | "error";
 export function ShareTestimonySection() {
   const sectionRef = useRef<HTMLElement>(null);
   const openerRef = useRef<HTMLButtonElement>(null);
-  const firstFieldRef = useRef<HTMLTextAreaElement>(null);
+  const firstFieldRef = useRef<HTMLInputElement>(null);
   const startedAt = useRef(Date.now());
   const [open, setOpen] = useState(false);
   const [form, setForm] = useState({ name: "", role: "", company: "", quote: "", website: "" });
@@ -167,9 +167,24 @@ export function ShareTestimonySection() {
                 </fieldset>
 
                 <label className="st-field">
-                  <span>Your testimony *</span>
+                  <span>Name *</span>
+                  <input ref={firstFieldRef} required value={form.name} onChange={set("name")} autoComplete="name" />
+                </label>
+
+                <div className="st-row">
+                  <label className="st-field">
+                    <span>Position (optional)</span>
+                    <input value={form.role} onChange={set("role")} placeholder="e.g. Professor, Teacher, Banker" autoComplete="organization-title" />
+                  </label>
+                  <label className="st-field">
+                    <span>Organisation (optional)</span>
+                    <input value={form.company} onChange={set("company")} placeholder="e.g. University, school or company" autoComplete="organization" />
+                  </label>
+                </div>
+
+                <label className="st-field">
+                  <span>Remark *</span>
                   <textarea
-                    ref={firstFieldRef}
                     required
                     rows={4}
                     maxLength={MAX_QUOTE}
@@ -179,22 +194,6 @@ export function ShareTestimonySection() {
                   />
                   <small className="st-count">{form.quote.length}/{MAX_QUOTE}</small>
                 </label>
-
-                <label className="st-field">
-                  <span>Full name *</span>
-                  <input required value={form.name} onChange={set("name")} autoComplete="name" />
-                </label>
-
-                <div className="st-row">
-                  <label className="st-field">
-                    <span>Role (optional)</span>
-                    <input value={form.role} onChange={set("role")} placeholder="e.g. Mentor, Colleague" autoComplete="organization-title" />
-                  </label>
-                  <label className="st-field">
-                    <span>Organisation (optional)</span>
-                    <input value={form.company} onChange={set("company")} autoComplete="organization" />
-                  </label>
-                </div>
 
                 <label className="st-consent">
                   <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} />

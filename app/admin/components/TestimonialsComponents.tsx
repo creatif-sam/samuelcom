@@ -36,7 +36,7 @@ export function TestimonialsTab({ testimonials, onNew, onEdit, onDelete, onToggl
             <thead>
               <tr>
                 <th>Name</th>
-                <th>Role / Company</th>
+                <th>Position / Organisation</th>
                 <th>Rating</th>
                 <th>Status</th>
                 <th>Actions</th>
@@ -143,13 +143,13 @@ export function TestimonialModal({ testimonial, onClose, onSave, db }: {
               <input className="adm-input" value={name} onChange={(e) => setName(e.target.value)} placeholder="Full name" />
             </div>
             <div className="adm-field">
-              <label className="adm-label">Role</label>
+              <label className="adm-label">Position</label>
               <input className="adm-input" value={role} onChange={(e) => setRole(e.target.value)} placeholder="e.g. Professor, Director" />
             </div>
           </div>
           <div className="adm-form-row">
             <div className="adm-field">
-              <label className="adm-label">Company / Organisation</label>
+              <label className="adm-label">Organisation</label>
               <input className="adm-input" value={company} onChange={(e) => setCompany(e.target.value)} placeholder="e.g. UM6P, World Bank" />
             </div>
             <div className="adm-field">
@@ -158,7 +158,7 @@ export function TestimonialModal({ testimonial, onClose, onSave, db }: {
             </div>
           </div>
           <div className="adm-field">
-            <label className="adm-label">Quote *</label>
+            <label className="adm-label">Remark *</label>
             <textarea className="adm-textarea" style={{ minHeight: "100px" }} value={quote} onChange={(e) => setQuote(e.target.value)} placeholder="What did they say about Samuel?" />
           </div>
           <div className="adm-form-row">
