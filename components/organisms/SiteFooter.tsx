@@ -102,7 +102,7 @@ export function SiteFooter() {
         </div>
       </div>
 
-      {/* ── FOOTER LINKS ── */}
+      {/* ── FOOTER LINKS: brand | quick links | contact | follow ── */}
       <div className="sf-main">
         <div className="sf-brand">
           <Image
@@ -115,60 +115,60 @@ export function SiteFooter() {
           <p className="sf-brand-tagline">Refined by Purpose. Working to Transform.</p>
         </div>
 
-        <div className="sf-links-grid">
-          <div className="sf-links-col">
-            <h5 className="sf-links-label">Quick links</h5>
-            <ul className="sf-links-list">
-              {quickLinks.map((link) => (
-                <li key={link.href}>
-                  <Link href={link.href} className="sf-link">{link.label}</Link>
-                </li>
-              ))}
-            </ul>
-          </div>
+        <nav className="sf-links-col" aria-label="Footer">
+          <h5 className="sf-links-label">Quick links</h5>
+          <ul className="sf-links-list">
+            {quickLinks.map((link) => (
+              <li key={link.href}>
+                <Link href={link.href} className="sf-link">{link.label}</Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
 
-          <div className="sf-links-col">
-            <h5 className="sf-links-label">Social</h5>
-            <ul className="sf-social-icons">
-              {socialLinks.filter((link) => link.label !== "WhatsApp").map((link) => (
-                <li key={link.label}>
-                  <a
-                    href={link.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="sf-social-icon"
-                    aria-label={link.label}
-                    title={link.label}
-                  >
-                    {link.icon}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
+        <div className="sf-links-col sf-col-contact">
+          <h5 className="sf-links-label">Contact</h5>
+          <ul className="sf-links-list">
+            <li>
+              <a href="mailto:impact@samuelgyasi.com" className="sf-link">impact@samuelgyasi.com</a>
+            </li>
+            <li className="sf-address">Ghana · Morocco</li>
+          </ul>
+        </div>
 
-          <div className="sf-links-col">
-            <h5 className="sf-links-label">Legal</h5>
-            <ul className="sf-links-list">
-              {legalLinks.map((link) => (
-                <li key={link.href}>
-                  <Link href={link.href} className="sf-link">{link.label}</Link>
-                </li>
-              ))}
-            </ul>
-          </div>
+        <div className="sf-links-col">
+          <h5 className="sf-links-label">Follow</h5>
+          <ul className="sf-social-icons">
+            {socialLinks.filter((link) => link.label !== "WhatsApp").map((link) => (
+              <li key={link.label}>
+                <a
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="sf-social-icon"
+                  aria-label={link.label}
+                  title={link.label}
+                >
+                  {link.icon}
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
 
       {/* ── FOOTER BOTTOM ── */}
       <div className="sf-bottom">
-        <div className="sf-bottom-left">
-          <p className="sf-address">Ghana · Morocco</p>
-          <a href="mailto:impact@samuelgyasi.com" className="sf-email">impact@samuelgyasi.com</a>
-        </div>
         <p className="sf-copyright" suppressHydrationWarning>
           © {new Date().getFullYear()} Samuel Kobina Gyasi. All rights reserved.
         </p>
+        <ul className="sf-legal">
+          {legalLinks.map((link) => (
+            <li key={link.href}>
+              <Link href={link.href} className="sf-link">{link.label}</Link>
+            </li>
+          ))}
+        </ul>
       </div>
     </footer>
   );

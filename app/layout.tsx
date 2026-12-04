@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     template: "%s | Samuel Kobina Gyasi",
   },
   description:
-    "Samuel Kobina Gyasi, a leader, facilitator, and speaker dedicated to technology, leadership, collective intelligence, and transformative change.",
+    "Leader & Group Intelligence Facilitator. I coordinate programs and events in collective intelligence, leadership and technology, and I work with organisations and communities across Africa.",
   keywords: [
     "Samuel Gyasi",
     "Samuel Kobina Gyasi",
@@ -59,14 +59,15 @@ export const metadata: Metadata = {
     siteName: "Samuel Kobina Gyasi",
     title: "Samuel Kobina Gyasi | Leadership · Intellectuality · Transformation",
     description:
-      "Leader, Facilitator, and speaker dedicated to technology, leadership, collective intelligence, and transformative change.",
+      "Leader & Group Intelligence Facilitator. I coordinate programs and events in collective intelligence, leadership and technology, and I work with organisations and communities across Africa.",
     firstName: "Samuel",
     lastName: "Gyasi",
   },
   twitter: {
     card: "summary_large_image",
     title: "Samuel Kobina Gyasi",
-    description: "Leader, Facilitator, and speaker dedicated to technology, leadership, collective intelligence, and transformative change.",
+    description:
+      "Leader & Group Intelligence Facilitator. I coordinate programs and events in collective intelligence, leadership and technology, and I work with organisations and communities across Africa.",
   },
   icons: {
     icon: [
@@ -98,7 +99,7 @@ const jsonLd = {
   image: `${siteUrl}/photo-hero.png`,
   jobTitle: "Leader & Group Intelligence Facilitator",
   description:
-    "Samuel Kobina Gyasi is a leader and group intelligence facilitator dedicated to technology, leadership, collective intelligence, and transformative impact.",
+    "Samuel Kobina Gyasi is a leader and group intelligence facilitator. He coordinates programs and events in collective intelligence, leadership and technology, and works with organisations and communities across Africa.",
   nationality: { "@type": "Country", name: "Ghana" },
   sameAs: [
     "https://www.linkedin.com/in/samuel-k-gyasi/",
