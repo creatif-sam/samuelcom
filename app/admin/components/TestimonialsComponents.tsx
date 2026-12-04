@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useState } from "react";
 import { toast } from "sonner";
@@ -6,6 +6,10 @@ import { Plus, Pencil, Trash2, X } from "lucide-react";
 import { Testimonial } from "./types";
 
 // ── TESTIMONIALS TAB ──────────────────────────────────────────────────────
+// Testimonies sent from the website arrive unpublished, so "pending review"
+// means anything not yet published.
+type Filter = "all" | "pending" | "published";
+
 export function TestimonialsTab({ testimonials, onNew, onEdit, onDelete, onToggle }: {
   testimonials: Testimonial[];
   onNew: () => void;
@@ -14,21 +18,54 @@ export function TestimonialsTab({ testimonials, onNew, onEdit, onDelete, onToggl
   onToggle: (id: string, val: boolean) => Promise<void>;
 }) {
   const published = testimonials.filter((t) => t.published).length;
+  const pending = testimonials.length - published;
+  const [filter, setFilter] = useState<Filter>(pending > 0 ? "pending" : "all");
+  const shown = testimonials.filter((t) =>
+    filter === "all" ? true : filter === "pending" ? !t.published : t.published,
+  );
+  const FILTERS: { id: Filter; label: string; count: number }[] = [
+    { id: "pending",   label: "Pending review", count: pending },
+    { id: "published", label: "Published",      count: published },
+    { id: "all",       label: "All",            count: testimonials.length },
+  ];
+
   return (
     <>
       <div className="adm-header">
         <div>
           <div className="adm-page-title">Testimonials</div>
-          <p className="adm-page-sub">{published} published · {testimonials.length} total</p>
+          <p className="adm-page-sub">
+            {pending > 0 ? `${pending} awaiting your review · ` : ""}{published} published
+          </p>
         </div>
         <button className="adm-btn adm-btn--gold" onClick={onNew} style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
-          <Plus size={12} /> Add Testimonial
+          <Plus size={14} /> Add Testimonial
         </button>
       </div>
+
+      {testimonials.length > 0 && (
+        <div className="adm-seg" role="tablist" aria-label="Filter testimonials">
+          {FILTERS.map((f) => (
+            <button
+              key={f.id}
+              role="tab"
+              aria-selected={filter === f.id}
+              className={`adm-seg-btn${filter === f.id ? " active" : ""}`}
+              onClick={() => setFilter(f.id)}
+            >
+              {f.label} <span className="adm-seg-count">{f.count}</span>
+            </button>
+          ))}
+        </div>
+      )}
 
       {testimonials.length === 0 ? (
         <div className="adm-empty" style={{ padding: "60px 0", textAlign: "center" }}>
           No testimonials yet. Add the first one.
+        </div>
+      ) : shown.length === 0 ? (
+        <div className="adm-empty" style={{ padding: "40px 0", textAlign: "center" }}>
+          {filter === "pending" ? "Nothing waiting for review." : "Nothing here yet."}
         </div>
       ) : (
         <div className="adm-table-wrap">
@@ -43,39 +80,40 @@ export function TestimonialsTab({ testimonials, onNew, onEdit, onDelete, onToggl
               </tr>
             </thead>
             <tbody>
-              {testimonials.map((t) => (
+              {shown.map((t) => (
                 <tr key={t.id}>
-                  <td style={{ color: "#0f172a", maxWidth: "200px" }}>
+                  <td style={{ color: "#0f172a", maxWidth: "280px" }}>
                     <div style={{ fontWeight: 600 }}>{t.name}</div>
-                    <div style={{ fontSize: "11px", color: "rgba(15,23,42,.58)", marginTop: "2px", fontStyle: "italic" }}>
-                      {t.quote.slice(0, 60)}{t.quote.length > 60 ? "…" : ""}
+                    <div style={{ fontSize: "13px", color: "rgba(15,23,42,.62)", marginTop: "4px", fontStyle: "italic", lineHeight: 1.5 }}>
+                      {/* Pending ones show the full remark so it can be reviewed in place */}
+                      {t.published && t.quote.length > 80 ? `${t.quote.slice(0, 80)}…` : t.quote}
                     </div>
                   </td>
-                  <td style={{ fontSize: "12px", color: "rgba(15,23,42,.65)" }}>
+                  <td style={{ fontSize: "13px", color: "rgba(15,23,42,.65)" }}>
                     {[t.role, t.company].filter(Boolean).join(" · ") || "—"}
                   </td>
                   <td>
-                    <span style={{ color: "#546cfa", letterSpacing: "2px" }}>
+                    <span style={{ color: "#546cfa", letterSpacing: "2px" }} aria-label={`${t.rating} out of 5`}>
                       {"★".repeat(t.rating)}{"☆".repeat(5 - t.rating)}
                     </span>
                   </td>
                   <td>
-                    <button
-                      className={`adm-badge ${t.published ? "adm-badge--published" : "adm-badge--draft"}`}
-                      style={{ cursor: "pointer", background: "none", border: "none" }}
-                      onClick={() => onToggle(t.id, !t.published)}
-                      title={t.published ? "Click to unpublish" : "Click to publish"}
-                    >
-                      {t.published ? "Published" : "Draft"}
-                    </button>
+                    <span className={`adm-badge ${t.published ? "adm-badge--published" : "adm-badge--pending"}`}>
+                      {t.published ? "Published" : "Pending review"}
+                    </span>
                   </td>
                   <td>
                     <div className="adm-action-row">
-                      <button className="adm-btn adm-btn--ghost adm-btn--sm" onClick={() => onEdit(t)}>
-                        <Pencil size={10} />
+                      {t.published ? (
+                        <button className="adm-btn adm-btn--ghost adm-btn--sm" onClick={() => onToggle(t.id, false)}>Unpublish</button>
+                      ) : (
+                        <button className="adm-btn adm-btn--gold adm-btn--sm" onClick={() => onToggle(t.id, true)}>Approve</button>
+                      )}
+                      <button className="adm-btn adm-btn--ghost adm-btn--sm" onClick={() => onEdit(t)} aria-label={`Edit testimonial from ${t.name}`}>
+                        <Pencil size={13} />
                       </button>
-                      <button className="adm-btn adm-btn--danger adm-btn--sm" onClick={() => onDelete(t.id, t.name)}>
-                        <Trash2 size={10} />
+                      <button className="adm-btn adm-btn--danger adm-btn--sm" onClick={() => onDelete(t.id, t.name)} aria-label={`Delete testimonial from ${t.name}`}>
+                        <Trash2 size={13} />
                       </button>
                     </div>
                   </td>

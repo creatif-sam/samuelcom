@@ -57,7 +57,7 @@ export interface Testimonial {
   published: boolean; sort_order: number; created_at: string;
 }
 
-export type Tab = "overview" | "analytics" | "posts" | "subscribers" | "messages" | "mail" | "whatsapp" | "testimonials";
+export type Tab = "overview" | "analytics" | "posts" | "subscribers" | "messages" | "mail" | "testimonials";
 export type MailSubTab = "compose" | "inbox" | "sent" | "templates";
 
 export const CATEGORIES = ["leadership", "intellectuality", "transformation"] as const;

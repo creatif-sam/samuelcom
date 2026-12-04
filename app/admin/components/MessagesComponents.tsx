@@ -1,8 +1,8 @@
-﻿"use client";
+"use client";
 
 import { useState } from "react";
 import { toast } from "sonner";
-import { CheckCheck, Reply, X, Send, AlignLeft, Code } from "lucide-react";
+import { Reply, X, Send, AlignLeft, Code } from "lucide-react";
 import { Message, EmailTemplate } from "./types";
 
 // ── MESSAGES TAB ──────────────────────────────────────────────────────────
@@ -12,6 +12,19 @@ export function MsgsTab({ msgs, templates, onRead }: {
 }) {
   const [exp, setExp]   = useState<string | null>(null);
   const [rply, setRply] = useState<Message | null>(null);
+
+  // Opening or replying to a message marks it as read
+  function open(m: Message) {
+    const next = exp === m.id ? null : m.id;
+    setExp(next);
+    if (next && !m.read) void onRead(m.id);
+  }
+  function reply(m: Message) {
+    setRply(rply?.id === m.id ? null : m);
+    if (!m.read) void onRead(m.id);
+  }
+  const when = (iso: string) =>
+    new Date(iso).toLocaleString("en-GB", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
 
   return (
     <>
@@ -25,14 +38,13 @@ export function MsgsTab({ msgs, templates, onRead }: {
               <div className="adm-msg-header">
                 <div>
                   <div className="adm-msg-name">{m.name}{!m.read && <span className="adm-badge adm-badge--new" style={{ marginLeft: 8 }}>NEW</span>}</div>
-                  <div className="adm-msg-meta">{m.email} · {new Date(m.created_at).toLocaleDateString("en-GB")}</div>
+                  <div className="adm-msg-meta">{m.email} · {when(m.created_at)}</div>
                   {m.subject && <div className="adm-msg-subject">Re: {m.subject}</div>}
                 </div>
                 <div className="adm-action-row" style={{ flexShrink: 0 }}>
-                  <button className="adm-btn adm-btn--ghost adm-btn--sm" onClick={() => setExp(exp === m.id ? null : m.id)}>{exp === m.id ? "Collapse" : "Read"}</button>
-                  {!m.read && <button className="adm-btn adm-btn--ghost adm-btn--sm" onClick={() => onRead(m.id)}><CheckCheck size={9} /></button>}
-                  <button className="adm-btn adm-btn--gold adm-btn--sm" onClick={() => setRply(rply?.id === m.id ? null : m)} style={{ display: "flex", alignItems: "center", gap: "4px" }}>
-                    <Reply size={9} />Reply
+                  <button className="adm-btn adm-btn--ghost adm-btn--sm" onClick={() => open(m)} aria-expanded={exp === m.id}>{exp === m.id ? "Close" : "Open"}</button>
+                  <button className="adm-btn adm-btn--gold adm-btn--sm" onClick={() => reply(m)} style={{ display: "flex", alignItems: "center", gap: "4px" }}>
+                    <Reply size={13} />Reply
                   </button>
                 </div>
               </div>
@@ -79,7 +91,7 @@ export function QuickReply({ to, subject, templates, onClose }: {
   return (
     <div className="adm-quick-reply">
       <div style={{ display: "flex", justifyContent: "space-between", marginBottom: "10px" }}>
-        <span style={{ fontFamily: "var(--font-body)", fontSize: "9px", color: "rgba(15,23,42,.6)", letterSpacing: ".1em", textTransform: "uppercase" }}>Reply to {to}</span>
+        <span style={{ fontFamily: "var(--font-body)", fontSize: "12px", color: "rgba(15,23,42,.6)", letterSpacing: ".1em", textTransform: "uppercase" }}>Reply to {to}</span>
         <button style={{ background: "none", border: "none", color: "rgba(15,23,42,.55)", cursor: "pointer" }} onClick={onClose}><X size={13} /></button>
       </div>
       {templates.length > 0 && (
@@ -89,13 +101,13 @@ export function QuickReply({ to, subject, templates, onClose }: {
         </select>
       )}
       <div style={{ display: "flex", gap: "6px", marginBottom: "8px" }}>
-        <button className={`adm-btn adm-btn--sm ${mode === "text" ? "adm-btn--gold" : "adm-btn--ghost"}`} onClick={() => setMode("text")}><AlignLeft size={9} style={{ marginRight: 4 }} />Text</button>
-        <button className={`adm-btn adm-btn--sm ${mode === "html" ? "adm-btn--gold" : "adm-btn--ghost"}`} onClick={() => setMode("html")}><Code size={9} style={{ marginRight: 4 }} />HTML</button>
+        <button className={`adm-btn adm-btn--sm ${mode === "text" ? "adm-btn--gold" : "adm-btn--ghost"}`} onClick={() => setMode("text")}><AlignLeft size={13} style={{ marginRight: 4 }} />Text</button>
+        <button className={`adm-btn adm-btn--sm ${mode === "html" ? "adm-btn--gold" : "adm-btn--ghost"}`} onClick={() => setMode("html")}><Code size={13} style={{ marginRight: 4 }} />HTML</button>
       </div>
       <textarea className="adm-textarea" style={{ minHeight: "110px" }} value={body} onChange={(e) => setBody(e.target.value)} placeholder={mode === "html" ? "<p>Your reply…</p>" : "Your reply…"} />
       <div style={{ display: "flex", justifyContent: "flex-end", marginTop: "8px" }}>
         <button className="adm-btn adm-btn--gold" onClick={send} disabled={busy} style={{ display: "flex", alignItems: "center", gap: "6px" }}>
-          <Send size={10} />{busy ? "Sending…" : "Send Reply"}
+          <Send size={13} />{busy ? "Sending…" : "Send Reply"}
         </button>
       </div>
     </div>

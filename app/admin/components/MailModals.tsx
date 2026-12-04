@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useState } from "react";
 import { toast } from "sonner";
@@ -44,9 +44,9 @@ export function TplModal({ tpl, onClose, onSave }: {
           <div className="adm-field"><label className="adm-label">Subject *</label><input className="adm-input" value={subj} onChange={(e) => setSubj(e.target.value)} placeholder="Email subject line" required /></div>
 
           <div style={{ display: "flex", gap: "6px", marginBottom: "12px", alignItems: "center" }}>
-            <button type="button" className={`adm-btn adm-btn--sm ${tab === "html" ? "adm-btn--gold" : "adm-btn--ghost"}`} onClick={() => setTab("html")}><Code size={9} style={{ marginRight: 4 }} />HTML Body</button>
-            <button type="button" className={`adm-btn adm-btn--sm ${tab === "text" ? "adm-btn--gold" : "adm-btn--ghost"}`} onClick={() => setTab("text")}><AlignLeft size={9} style={{ marginRight: 4 }} />Plain Text</button>
-            {tab === "html" && <button type="button" className={`adm-btn adm-btn--sm ${prev ? "adm-btn--gold" : "adm-btn--ghost"}`} onClick={() => setPrev(!prev)} style={{ marginLeft: "auto" }}><Eye size={9} style={{ marginRight: 4 }} />Preview</button>}
+            <button type="button" className={`adm-btn adm-btn--sm ${tab === "html" ? "adm-btn--gold" : "adm-btn--ghost"}`} onClick={() => setTab("html")}><Code size={13} style={{ marginRight: 4 }} />HTML Body</button>
+            <button type="button" className={`adm-btn adm-btn--sm ${tab === "text" ? "adm-btn--gold" : "adm-btn--ghost"}`} onClick={() => setTab("text")}><AlignLeft size={13} style={{ marginRight: 4 }} />Plain Text</button>
+            {tab === "html" && <button type="button" className={`adm-btn adm-btn--sm ${prev ? "adm-btn--gold" : "adm-btn--ghost"}`} onClick={() => setPrev(!prev)} style={{ marginLeft: "auto" }}><Eye size={13} style={{ marginRight: 4 }} />Preview</button>}
           </div>
 
           {tab === "html" && (

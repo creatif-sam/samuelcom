@@ -46,9 +46,9 @@ function ImageUploadField({ label, value, onChange, placeholder }: {
       <div style={{ display: "flex", gap: "8px" }}>
         <input className="adm-input" value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder ?? "https://…"} style={{ flex: 1 }} />
         <button type="button" onClick={() => fileRef.current?.click()}
-          style={{ background: "rgba(84,108,250,0.10)", border: "1px solid rgba(84,108,250,0.25)", color: "#546cfa", borderRadius: "7px", padding: "0 14px", cursor: "pointer", display: "flex", alignItems: "center", gap: "5px", fontSize: "11px", fontWeight: 600, whiteSpace: "nowrap", flexShrink: 0 }}
+          style={{ background: "rgba(84,108,250,0.10)", border: "1px solid rgba(84,108,250,0.25)", color: "#546cfa", borderRadius: "7px", padding: "0 14px", cursor: "pointer", display: "flex", alignItems: "center", gap: "5px", fontSize: "12px", fontWeight: 600, whiteSpace: "nowrap", flexShrink: 0 }}
           disabled={uploading}>
-          <Upload size={11} />{uploading ? "…" : "Upload"}
+          <Upload size={14} />{uploading ? "…" : "Upload"}
         </button>
       </div>
       <input ref={fileRef} type="file" accept="image/*" style={{ display: "none" }} onChange={handleFile} />
@@ -90,11 +90,11 @@ function PhotoAttachmentRow({ photo, onChange, onRemove }: {
       <div style={{ display: "flex", gap: "8px" }}>
         <input className="adm-input" value={photo.url} onChange={(e) => onChange({ ...photo, url: e.target.value })} placeholder="Photo URL" style={{ flex: 1, fontSize: "12px" }} />
         <button type="button" onClick={() => fileRef.current?.click()} disabled={uploading}
-          style={{ background: "rgba(84,108,250,0.10)", border: "1px solid rgba(84,108,250,0.25)", color: "#546cfa", borderRadius: "7px", padding: "0 12px", cursor: "pointer", display: "flex", alignItems: "center", gap: "5px", fontSize: "11px", fontWeight: 600, flexShrink: 0 }}>
-          <Upload size={10} />{uploading ? "…" : "Upload"}
+          style={{ background: "rgba(84,108,250,0.10)", border: "1px solid rgba(84,108,250,0.25)", color: "#546cfa", borderRadius: "7px", padding: "0 12px", cursor: "pointer", display: "flex", alignItems: "center", gap: "5px", fontSize: "12px", fontWeight: 600, flexShrink: 0 }}>
+          <Upload size={13} />{uploading ? "…" : "Upload"}
         </button>
         <button type="button" onClick={onRemove}
-          style={{ background: "transparent", border: "1px solid rgba(53,71,209,0.14)", color: "rgba(15,23,42,.58)", borderRadius: "7px", padding: "0 12px", cursor: "pointer", fontSize: "11px", flexShrink: 0 }}>
+          style={{ background: "transparent", border: "1px solid rgba(53,71,209,0.14)", color: "rgba(15,23,42,.58)", borderRadius: "7px", padding: "0 12px", cursor: "pointer", fontSize: "12px", flexShrink: 0 }}>
           Remove
         </button>
       </div>
@@ -137,7 +137,7 @@ export function PostsTab({ posts, onNew, onEdit, onDelete, onToggle }: {
           <div className="adm-page-title">Blog Posts</div>
           <p className="adm-page-sub">{publishedCount} published · {draftCount} draft{draftCount !== 1 ? "s" : ""}</p>
         </div>
-        <button className="adm-btn adm-btn--gold" onClick={onNew} style={{ display: "flex", alignItems: "center", gap: "6px" }}><Plus size={10} />New Post</button>
+        <button className="adm-btn adm-btn--gold" onClick={onNew} style={{ display: "flex", alignItems: "center", gap: "6px" }}><Plus size={13} />New Post</button>
       </div>
 
       {posts.length > 0 && (
@@ -169,7 +169,7 @@ export function PostsTab({ posts, onNew, onEdit, onDelete, onToggle }: {
                 <tr key={p.id}>
                   <td style={{ color: "#0f172a", maxWidth: "240px" }}>
                     <div style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{p.title}</div>
-                    <div style={{ fontSize: "10px", color: "rgba(15,23,42,.45)", fontFamily: "var(--font-body)", marginTop: "2px" }}>/{p.category}/blog/{p.slug}</div>
+                    <div style={{ fontSize: "12px", color: "rgba(15,23,42,.45)", fontFamily: "var(--font-body)", marginTop: "2px" }}>/{p.category}/blog/{p.slug}</div>
                   </td>
                   <td style={{ textTransform: "capitalize" }}>{p.category}</td>
                   <td><span className={`adm-badge ${p.published ? "adm-badge--published" : "adm-badge--draft"}`}>{p.published ? "Published" : "Draft"}</span></td>
@@ -179,11 +179,11 @@ export function PostsTab({ posts, onNew, onEdit, onDelete, onToggle }: {
                       <button className="adm-btn adm-btn--ghost adm-btn--sm" onClick={() => onToggle(p.id, !p.published)}>{p.published ? "Unpublish" : "Publish"}</button>
                       {p.published && (
                         <a className="adm-btn adm-btn--ghost adm-btn--sm" href={`/${p.category}/blog/${p.slug}`} target="_blank" rel="noopener noreferrer" title="View live post" aria-label={`View "${p.title}" on the site`}>
-                          <ExternalLink size={9} />
+                          <ExternalLink size={13} />
                         </a>
                       )}
-                      <button className="adm-btn adm-btn--ghost adm-btn--sm" onClick={() => onEdit(p)} title="Edit" aria-label={`Edit "${p.title}"`}><Pencil size={9} /></button>
-                      <button className="adm-btn adm-btn--danger adm-btn--sm" onClick={() => onDelete(p.id, p.title)} title="Delete" aria-label={`Delete "${p.title}"`}><Trash2 size={9} /></button>
+                      <button className="adm-btn adm-btn--ghost adm-btn--sm" onClick={() => onEdit(p)} title="Edit" aria-label={`Edit "${p.title}"`}><Pencil size={13} /></button>
+                      <button className="adm-btn adm-btn--danger adm-btn--sm" onClick={() => onDelete(p.id, p.title)} title="Delete" aria-label={`Delete "${p.title}"`}><Trash2 size={13} /></button>
                     </div>
                   </td>
                 </tr>

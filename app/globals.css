@@ -2536,7 +2536,6 @@ body {
 .adm-table-wrap,
 .adm-chart,
 .adm-msg-card,
-.adm-wa-card,
 .adm-topbar,
 .adm-dropdown {
   background: var(--adm-glass);
@@ -2574,7 +2573,7 @@ body {
   color: var(--adm-ink);
 }
 .adm-logo-sub {
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 500;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -2613,7 +2612,7 @@ body {
   border-radius: 10px;
   background: var(--adm-blue);
   color: #ffffff;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   line-height: 1.6;
 }
@@ -2706,7 +2705,7 @@ button.adm-crumb:hover { color: var(--adm-blue); }
   border: 2px solid #ffffff;
   background: #e5484d;
   color: #ffffff;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   line-height: 14px;
   text-align: center;
@@ -2741,7 +2740,7 @@ button.adm-crumb:hover { color: var(--adm-blue); }
 }
 .adm-dropdown-title {
   padding: 6px 10px 8px;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -2848,6 +2847,19 @@ button.adm-crumb:hover { color: var(--adm-blue); }
   border-radius: 50%;
   background: radial-gradient(circle, rgba(84, 108, 250, 0.22), transparent 70%);
 }
+button.adm-stat {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  width: 100%;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+}
+.adm-stat:focus-visible { outline: 2px solid var(--adm-blue-bright); outline-offset: 3px; }
+.adm-stat--static { cursor: default; }
+.adm-stat--static:hover { transform: none; }
+.adm-stat-sub { position: relative; margin-top: 4px; font-size: 12px; color: var(--adm-faint); }
 .adm-stat:hover { transform: translateY(-3px); box-shadow: 0 16px 40px rgba(53, 71, 209, 0.16), inset 0 1px 0 #fff; }
 .adm-stat-num {
   position: relative;
@@ -2863,7 +2875,7 @@ button.adm-crumb:hover { color: var(--adm-blue); }
 }
 .adm-stat-label {
   position: relative;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 500;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -2903,7 +2915,7 @@ button.adm-crumb:hover { color: var(--adm-blue); }
   border: 1px solid rgba(192, 57, 43, 0.22);
 }
 .adm-btn--danger:hover { background: #fff5f4; border-color: #c0392b; }
-.adm-btn--sm { padding: 6px 12px !important; font-size: 10px !important; }
+.adm-btn--sm { padding: 6px 12px !important; font-size: 12px !important; }
 .adm-action-row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
 .adm-icon-btn {
   display: flex;
@@ -2926,7 +2938,7 @@ button.adm-crumb:hover { color: var(--adm-blue); }
 .adm-table th {
   padding: 13px 16px;
   text-align: left;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -2949,7 +2961,7 @@ button.adm-crumb:hover { color: var(--adm-blue); }
   display: inline-block;
   padding: 3px 10px;
   border-radius: 20px;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -2958,11 +2970,48 @@ button.adm-crumb:hover { color: var(--adm-blue); }
 .adm-badge--opened { background: rgba(84, 108, 250, 0.12); color: var(--adm-blue); border: 1px solid rgba(84, 108, 250, 0.28); }
 .adm-badge--draft,
 .adm-badge--sent { background: rgba(15, 23, 42, 0.05); color: var(--adm-muted); border: 1px solid rgba(15, 23, 42, 0.10); }
+.adm-badge--pending { background: rgba(242, 169, 59, 0.14); color: #9a5b00; border: 1px solid rgba(242, 169, 59, 0.45); }
+.adm-seg {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px;
+  margin-bottom: 16px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid var(--adm-line);
+}
+.adm-seg-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 9px;
+  background: none;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--adm-muted);
+  cursor: pointer;
+}
+.adm-seg-btn:hover { color: var(--adm-blue); }
+.adm-seg-btn.active { background: var(--adm-grad); color: #ffffff; font-weight: 600; }
+.adm-seg-count {
+  min-width: 20px;
+  padding: 0 6px;
+  border-radius: 10px;
+  background: rgba(53, 71, 209, 0.1);
+  font-size: 12px;
+  line-height: 20px;
+  text-align: center;
+}
+.adm-seg-btn.active .adm-seg-count { background: rgba(255, 255, 255, 0.25); }
 .adm-badge--new {
   background: var(--adm-grad);
   color: #ffffff;
   border: none;
-  font-size: 9px;
+  font-size: 12px;
   padding: 2px 9px;
   letter-spacing: 0.12em;
   border-radius: 20px;
@@ -3016,7 +3065,7 @@ button.adm-crumb:hover { color: var(--adm-blue); }
 .adm-label {
   display: block;
   margin-bottom: 6px;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -3136,7 +3185,7 @@ button.adm-crumb:hover { color: var(--adm-blue); }
 .adm-chart-lbl {
   position: absolute;
   bottom: -26px;
-  font-size: 8px;
+  font-size: 12px;
   letter-spacing: 0.05em;
   white-space: nowrap;
   text-align: center;
@@ -3147,7 +3196,7 @@ button.adm-crumb:hover { color: var(--adm-blue); }
   align-items: center;
   gap: 10px;
   min-width: 120px;
-  font-size: 10px;
+  font-size: 12px;
   color: var(--adm-muted);
 }
 .adm-progress {
@@ -3163,7 +3212,7 @@ button.adm-crumb:hover { color: var(--adm-blue); }
 .adm-msg-card--new { border-left: 3px solid var(--adm-blue-bright); }
 .adm-msg-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
 .adm-msg-name { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 14px; font-weight: 600; color: var(--adm-ink); }
-.adm-msg-meta { margin-top: 4px; font-size: 10px; letter-spacing: 0.06em; color: var(--adm-faint); }
+.adm-msg-meta { margin-top: 4px; font-size: 12px; letter-spacing: 0.06em; color: var(--adm-faint); }
 .adm-msg-subject { margin-top: 3px; font-size: 13px; font-style: italic; color: var(--adm-muted); }
 .adm-msg-body {
   margin-top: 12px;
@@ -3205,7 +3254,7 @@ button.adm-crumb:hover { color: var(--adm-blue); }
   border-radius: 10px;
   background: none;
   font-family: var(--font-body);
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   white-space: nowrap;
@@ -3229,18 +3278,6 @@ button.adm-crumb:hover { color: var(--adm-blue); }
 }
 
 /* ── WhatsApp ── */
-.adm-wa-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-.adm-wa-card { padding: 24px; border-radius: 18px; }
-.adm-wa-card-title { display: flex; align-items: center; gap: 8px; margin-bottom: 18px; font-size: 15px; font-weight: 600; color: var(--adm-ink); }
-.adm-wa-link-preview {
-  margin-top: 14px;
-  padding: 10px 14px;
-  border-radius: 10px;
-  background: rgba(84, 108, 250, 0.06);
-  border: 1px solid rgba(84, 108, 250, 0.16);
-  font-size: 13px;
-  color: var(--adm-muted);
-}
 
 .adm-overlay-backdrop {
   position: fixed;
@@ -3279,7 +3316,7 @@ a.adm-btn { text-decoration: none; }
   background: rgba(242, 169, 59, 0.15);
   color: #a3620c;
   font-family: var(--font-body);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -3287,7 +3324,7 @@ a.adm-btn { text-decoration: none; }
 }
 .adm-hint {
   margin-top: 6px;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--adm-faint);
 }
 .adm-hint--over { color: #a3620c; }
@@ -3324,7 +3361,7 @@ a.adm-btn { text-decoration: none; }
   border-radius: 8px;
   background: none;
   font-family: var(--font-body);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   color: var(--adm-muted);
   cursor: pointer;
@@ -3367,7 +3404,7 @@ a.adm-btn { text-decoration: none; }
   border: none;
   background: none;
   font-family: var(--font-body);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   color: var(--adm-blue);
   text-decoration: underline;
@@ -3414,8 +3451,7 @@ a.adm-btn { text-decoration: none; }
   .adm-form-modal { padding: 24px 20px; }
   .adm-form-row,
   .adm-form-modal [style*="grid-template-columns: 1fr 1fr"] { grid-template-columns: 1fr !important; }
-  .adm-wa-grid { grid-template-columns: 1fr; }
-  .adm-msg-header { flex-direction: column; }
+    .adm-msg-header { flex-direction: column; }
   .adm-chart { height: 100px; }
 }
 @media (max-width: 420px) {

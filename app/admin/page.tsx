@@ -7,7 +7,7 @@ import { createClient } from "@/lib/supabase/client";
 import { toast } from "sonner";
 import {
   LayoutDashboard, BarChart3, FileText, Users, MessageSquare,
-  Mail, Phone, Star,
+  Mail, Star,
 } from "lucide-react";
 
 // Import types
@@ -23,7 +23,6 @@ import { SubscribersTab } from "./components/SubscribersTab";
 import { MsgsTab } from "./components/MessagesComponents";
 import { MailTab } from "./components/MailComponents";
 import { TplModal } from "./components/MailModals";
-import { WhatsApp } from "./components/WhatsAppTab";
 import { TestimonialsTab, TestimonialModal } from "./components/TestimonialsComponents";
 import { AdminTopbar } from "./components/AdminTopbar";
 
@@ -34,7 +33,6 @@ const NAV: { id: Tab; label: string; Icon: React.ComponentType<{ size?: number }
   { id: "subscribers",  label: "Subscribers",   Icon: Users           },
   { id: "messages",     label: "Messages",      Icon: MessageSquare   },
   { id: "mail",         label: "Mail",          Icon: Mail            },
-  { id: "whatsapp",     label: "WhatsApp",      Icon: Phone           },
   { id: "testimonials", label: "Testimonials",  Icon: Star            },
 ];
 
@@ -96,15 +94,25 @@ export default function AdminPage() {
   }, [db]);
 
   const loadAnalytics = useCallback(async () => {
-    const { data } = await db.from("page_views").select("page_path,visitor_id,created_at")
-      .gte("created_at", new Date(Date.now() - 30 * 86400000).toISOString());
-    const views: PageViewRow[] = data ?? [];
+    // Supabase returns at most 1,000 rows per request, so fetch in pages
+    const since = new Date(Date.now() - 30 * 86400000).toISOString();
+    const PAGE = 1000;
+    const views: PageViewRow[] = [];
+    for (let from = 0; ; from += PAGE) {
+      const { data, error } = await db.from("page_views").select("page_path,visitor_id,created_at")
+        .gte("created_at", since)
+        .order("created_at", { ascending: true })
+        .range(from, from + PAGE - 1);
+      if (error || !data) break;
+      views.push(...data);
+      if (data.length < PAGE) break;
+    }
     const totalViews     = views.length;
     const uniqueVisitors = new Set(views.map((v) => v.visitor_id)).size;
     const pc = views.reduce((a, v) => { a[v.page_path] = (a[v.page_path] ?? 0) + 1; return a; }, {} as Record<string, number>);
     const topPages = Object.entries(pc).sort((a, b) => b[1] - a[1]).slice(0, 10).map(([path, count]) => ({ path, count }));
     const dailyViews: { date: string; count: number }[] = [];
-    for (let i = 13; i >= 0; i--) {
+    for (let i = 29; i >= 0; i--) {
       const d   = new Date(Date.now() - i * 86400000);
       const str = d.toISOString().slice(0, 10);
       dailyViews.push({ date: str, count: views.filter((v) => v.created_at.slice(0, 10) === str).length });
@@ -137,6 +145,7 @@ export default function AdminPage() {
 
   const unreadMsgs   = msgs.filter((m) => !m.read).length;
   const unreadInbox  = inbox.filter((e) => !e.read).length;
+  const pendingTestimonials = testimonials.filter((t) => !t.published).length;
 
   function ask(msg: string, fn: () => Promise<void>) { setConfirm({ msg, fn }); }
   function go(t: Tab, mailInbox?: boolean) {
@@ -161,10 +170,11 @@ export default function AdminPage() {
           {NAV.map(({ id, label, Icon }) => {
             const badge = id === "messages" && unreadMsgs > 0 ? unreadMsgs
                         : id === "mail"     && unreadInbox > 0 ? unreadInbox
+                        : id === "testimonials" && pendingTestimonials > 0 ? pendingTestimonials
                         : null;
             return (
               <button key={id} className={`adm-nav-item${tab === id ? " active" : ""}`} onClick={() => go(id)}>
-                <Icon size={13} />
+                <Icon size={15} />
                 <span style={{ flex: 1 }}>{label}</span>
                 {badge !== null && <span className="adm-nav-badge">{badge}</span>}
               </button>
@@ -183,6 +193,7 @@ export default function AdminPage() {
           onOpenNav={() => setNavOpen(true)}
           unreadMsgs={unreadMsgs}
           unreadInbox={unreadInbox}
+          pendingTestimonials={pendingTestimonials}
           onGo={go}
           onNewPost={() => { setEditPost(null); setShowPost(true); }}
           onRefresh={refresh}
@@ -194,7 +205,7 @@ export default function AdminPage() {
           <div className="adm-loading"><div className="adm-loading-dot"/><div className="adm-loading-dot"/><div className="adm-loading-dot"/></div>
         ) : (
           <>
-            {tab === "overview"     && <OverviewTab posts={posts} subs={subs} msgs={msgs} logs={logs} analytics={analytics} onNav={go} />}
+            {tab === "overview"     && <OverviewTab posts={posts} subs={subs} msgs={msgs} logs={logs} analytics={analytics} pendingTestimonials={pendingTestimonials} onNav={go} />}
             {tab === "analytics"    && <AnalyticsTab analytics={analytics} />}
             {tab === "posts"        && (
               <PostsTab
@@ -244,7 +255,6 @@ export default function AdminPage() {
                 })}
               />
             )}
-            {tab === "whatsapp"     && <WhatsApp />}
             {tab === "testimonials" && (
               <TestimonialsTab
                 testimonials={testimonials}

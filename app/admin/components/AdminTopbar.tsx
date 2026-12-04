@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import {
-  Bell, ChevronRight, ExternalLink, LogOut, Mail, Menu, MessageSquare, Plus, RefreshCw,
+  Bell, ChevronRight, ExternalLink, LogOut, Mail, Menu, MessageSquare, Plus, RefreshCw, Star,
 } from "lucide-react";
 import type { Tab } from "./types";
 
@@ -14,6 +14,7 @@ interface Props {
   onOpenNav: () => void;
   unreadMsgs: number;
   unreadInbox: number;
+  pendingTestimonials: number;
   onGo: (t: Tab, mailInbox?: boolean) => void;
   onNewPost: () => void;
   onRefresh: () => Promise<void>;
@@ -32,7 +33,7 @@ function ago(d: Date | null, now: number) {
 }
 
 export function AdminTopbar({
-  tabLabel, TabIcon, onOpenNav, unreadMsgs, unreadInbox, onGo, onNewPost,
+  tabLabel, TabIcon, onOpenNav, unreadMsgs, unreadInbox, pendingTestimonials, onGo, onNewPost,
   onRefresh, lastSync, userEmail, onLogout,
 }: Props) {
   const [menu, setMenu] = useState<OpenMenu>(null);
@@ -61,7 +62,7 @@ export function AdminTopbar({
     };
   }, [menu]);
 
-  const unread = unreadMsgs + unreadInbox;
+  const unread = unreadMsgs + unreadInbox + pendingTestimonials;
   const initials = (userEmail ?? "S").slice(0, 1).toUpperCase();
   const toggle = (m: Exclude<OpenMenu, null>) => setMenu((cur) => (cur === m ? null : m));
 
@@ -126,6 +127,12 @@ export function AdminTopbar({
                     <button role="menuitem" className="adm-dropdown-item" onClick={() => { setMenu(null); onGo("messages"); }}>
                       <MessageSquare size={15} />
                       <span>{unreadMsgs} unread message{unreadMsgs !== 1 ? "s" : ""}</span>
+                    </button>
+                  )}
+                  {pendingTestimonials > 0 && (
+                    <button role="menuitem" className="adm-dropdown-item" onClick={() => { setMenu(null); onGo("testimonials"); }}>
+                      <Star size={15} />
+                      <span>{pendingTestimonials} testimon{pendingTestimonials !== 1 ? "ies" : "y"} to review</span>
                     </button>
                   )}
                   {unreadInbox > 0 && (

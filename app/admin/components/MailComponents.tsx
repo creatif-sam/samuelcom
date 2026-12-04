@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useState } from "react";
 import { toast } from "sonner";
@@ -89,9 +89,9 @@ export function ComposeView({ templates, onReload }: { templates: EmailTemplate[
           </select>
         )}
         <div style={{ display: "flex", gap: "6px", marginLeft: "auto" }}>
-          <button className={`adm-btn adm-btn--sm ${mode === "text" ? "adm-btn--gold" : "adm-btn--ghost"}`} onClick={() => setMode("text")}><AlignLeft size={9} style={{ marginRight: 4 }} />Plain text</button>
-          <button className={`adm-btn adm-btn--sm ${mode === "html" ? "adm-btn--gold" : "adm-btn--ghost"}`} onClick={() => setMode("html")}><Code size={9} style={{ marginRight: 4 }} />HTML</button>
-          {mode === "html" && <button className={`adm-btn adm-btn--sm ${prev ? "adm-btn--gold" : "adm-btn--ghost"}`} onClick={() => setPrev(!prev)}><Eye size={9} style={{ marginRight: 4 }} />Preview</button>}
+          <button className={`adm-btn adm-btn--sm ${mode === "text" ? "adm-btn--gold" : "adm-btn--ghost"}`} onClick={() => setMode("text")}><AlignLeft size={13} style={{ marginRight: 4 }} />Plain text</button>
+          <button className={`adm-btn adm-btn--sm ${mode === "html" ? "adm-btn--gold" : "adm-btn--ghost"}`} onClick={() => setMode("html")}><Code size={13} style={{ marginRight: 4 }} />HTML</button>
+          {mode === "html" && <button className={`adm-btn adm-btn--sm ${prev ? "adm-btn--gold" : "adm-btn--ghost"}`} onClick={() => setPrev(!prev)}><Eye size={13} style={{ marginRight: 4 }} />Preview</button>}
         </div>
       </div>
 
@@ -106,7 +106,7 @@ export function ComposeView({ templates, onReload }: { templates: EmailTemplate[
       </div>
       <div style={{ display: "flex", justifyContent: "flex-end" }}>
         <button className="adm-btn adm-btn--gold" onClick={send} disabled={busy} style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-          <Send size={11} />{busy ? "Sending…" : "Send Email"}
+          <Send size={14} />{busy ? "Sending…" : "Send Email"}
         </button>
       </div>
     </div>
@@ -133,7 +133,7 @@ export function InboxView({ emails, db, onReload, templates }: {
   return emails.length === 0 ? (
     <div>
       <p className="adm-empty">No inbound emails yet.</p>
-      <p style={{ fontFamily: "var(--font-body)", fontSize: "9px", color: "rgba(15,23,42,.42)", textAlign: "center", letterSpacing: ".08em", lineHeight: 2.2, maxWidth: "440px", margin: "0 auto" }}>
+      <p style={{ fontFamily: "var(--font-body)", fontSize: "12px", color: "rgba(15,23,42,.42)", textAlign: "center", letterSpacing: ".08em", lineHeight: 2.2, maxWidth: "440px", margin: "0 auto" }}>
         To receive emails here, configure Resend inbound routing<br />
         with webhook → /api/mail/inbound
       </p>
@@ -150,10 +150,10 @@ export function InboxView({ emails, db, onReload, templates }: {
             </div>
             <div className="adm-action-row" style={{ flexShrink: 0 }}>
               <button className="adm-btn adm-btn--ghost adm-btn--sm" onClick={() => setExp(exp === e.id ? null : e.id)}>{exp === e.id ? "Collapse" : "Read"}</button>
-              {e.body_html && <button className="adm-btn adm-btn--ghost adm-btn--sm" onClick={() => setShowHtml(showHtml === e.id ? null : e.id)}><Code size={9} /></button>}
-              {!e.read && <button className="adm-btn adm-btn--ghost adm-btn--sm" onClick={() => markRead(e.id)}><CheckCheck size={9} /></button>}
+              {e.body_html && <button className="adm-btn adm-btn--ghost adm-btn--sm" onClick={() => setShowHtml(showHtml === e.id ? null : e.id)}><Code size={13} /></button>}
+              {!e.read && <button className="adm-btn adm-btn--ghost adm-btn--sm" onClick={() => markRead(e.id)}><CheckCheck size={13} /></button>}
               <button className="adm-btn adm-btn--gold adm-btn--sm" onClick={() => setRply(rply?.id === e.id ? null : e)} style={{ display: "flex", alignItems: "center", gap: "4px" }}>
-                <Reply size={9} />Reply
+                <Reply size={13} />Reply
               </button>
             </div>
           </div>
@@ -178,7 +178,7 @@ export function SentView({ logs }: { logs: EmailLog[] }) {
   const [exp, setExp] = useState<string | null>(null);
 
   function statusBadge(l: EmailLog) {
-    if (l.opened_at)      return <span className="adm-badge adm-badge--opened"><Eye size={8} style={{ marginRight: 3 }} />Opened</span>;
+    if (l.opened_at)      return <span className="adm-badge adm-badge--opened"><Eye size={12} style={{ marginRight: 3 }} />Opened</span>;
     if (l.status === "failed") return <span className="adm-badge adm-badge--draft">Failed</span>;
     return <span className="adm-badge adm-badge--sent">Sent</span>;
   }
@@ -220,7 +220,7 @@ export function TplsView({ templates, onNew, onEdit, onDelete }: {
     <>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "24px" }}>
         <div className="adm-section-title">Email Templates</div>
-        <button className="adm-btn adm-btn--gold" onClick={onNew} style={{ display: "flex", alignItems: "center", gap: "6px" }}><Plus size={10} />New Template</button>
+        <button className="adm-btn adm-btn--gold" onClick={onNew} style={{ display: "flex", alignItems: "center", gap: "6px" }}><Plus size={13} />New Template</button>
       </div>
       {templates.length === 0 ? <p className="adm-empty">No templates. Create reusable email layouts.</p> : (
         <div style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
@@ -233,8 +233,8 @@ export function TplsView({ templates, onNew, onEdit, onDelete }: {
                   <div className="adm-msg-meta" style={{ marginTop: 3 }}>Created {new Date(t.created_at).toLocaleDateString("en-GB")} · {t.body_html.length} HTML chars</div>
                 </div>
                 <div className="adm-action-row" style={{ flexShrink: 0 }}>
-                  <button className="adm-btn adm-btn--ghost adm-btn--sm" onClick={() => onEdit(t)}><Pencil size={9} /></button>
-                  <button className="adm-btn adm-btn--danger adm-btn--sm" onClick={() => onDelete(t.id, t.name)}><Trash2 size={9} /></button>
+                  <button className="adm-btn adm-btn--ghost adm-btn--sm" onClick={() => onEdit(t)}><Pencil size={13} /></button>
+                  <button className="adm-btn adm-btn--danger adm-btn--sm" onClick={() => onDelete(t.id, t.name)}><Trash2 size={13} /></button>
                 </div>
               </div>
             </div>

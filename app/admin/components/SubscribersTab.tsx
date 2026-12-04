@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { Trash2 } from "lucide-react";
 import type { Subscriber } from "./types";
@@ -32,7 +32,7 @@ export function SubscribersTab({ subs, onDelete }: {
                   </td>
                   <td><span className={`adm-badge ${s.confirmed ? "adm-badge--published" : "adm-badge--draft"}`}>{s.confirmed ? "Yes" : "Pending"}</span></td>
                   <td>{new Date(s.created_at).toLocaleDateString("en-GB")}</td>
-                  <td><button className="adm-btn adm-btn--danger adm-btn--sm" onClick={() => onDelete(s.id, s.email)}><Trash2 size={9} /></button></td>
+                  <td><button className="adm-btn adm-btn--danger adm-btn--sm" onClick={() => onDelete(s.id, s.email)}><Trash2 size={13} /></button></td>
                 </tr>
               ))}
             </tbody>
