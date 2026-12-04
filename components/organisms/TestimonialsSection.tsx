@@ -54,9 +54,6 @@ export async function TestimonialsSection() {
           <h2 className="ts-headline">
             Words from <em>Those Who Know</em>
           </h2>
-          <p className="ts-sub">
-            Voices of those who have walked alongside, been mentored by, or collaborated with me.
-          </p>
         </div>
 
         <div className="ts-grid">

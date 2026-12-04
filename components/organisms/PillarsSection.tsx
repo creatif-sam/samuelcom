@@ -25,7 +25,7 @@ export function PillarsSection() {
   return (
     <section id="pillars" className="portfolio-section pillars-section">
       <div className="section-inner">
-        <SectionLabel>Principal Interests</SectionLabel>
+        <SectionLabel>Focus</SectionLabel>
 
         <ScrollReveal className="pillars-header">
           <h2 className="pillars-title">Three Principal Interests</h2>

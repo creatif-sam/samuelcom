@@ -148,11 +148,18 @@ export function SiteFooter() {
 
           <div className="sf-links-col">
             <h5 className="sf-links-label">Social</h5>
-            <ul className="sf-links-list">
+            <ul className="sf-social-icons">
               {socialLinks.filter((link) => link.label !== "WhatsApp").map((link) => (
                 <li key={link.label}>
-                  <a href={link.href} target="_blank" rel="noopener noreferrer" className="sf-link">
-                    {link.label}
+                  <a
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="sf-social-icon"
+                    aria-label={link.label}
+                    title={link.label}
+                  >
+                    {link.icon}
                   </a>
                 </li>
               ))}

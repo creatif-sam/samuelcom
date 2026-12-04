@@ -68,16 +68,6 @@ export function ValuesSection() {
             </div>
           ))}
         </div>
-
-        {/* Animated trio footer */}
-        <div className="values-trio-strip">
-          {values.map((v) => (
-            <div key={v.word} className="vts-item">
-              <span className="vts-big">{v.letter}</span>
-              <span className="vts-label">{v.word}</span>
-            </div>
-          ))}
-        </div>
       </div>
     </section>
   );
