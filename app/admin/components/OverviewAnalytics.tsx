@@ -1,6 +1,6 @@
 ﻿"use client";
 
-import { Globe, ExternalLink } from "lucide-react";
+import { ExternalLink } from "lucide-react";
 import type { BlogPost, Subscriber, Message, EmailLog, AnalyticsData, Tab } from "./types";
 
 function MiniBarChart({ data }: { data: { date: string; count: number }[] }) {
@@ -47,9 +47,6 @@ export function OverviewTab({ posts, subs, msgs, logs, analytics, onNav }: {
           <div className="adm-page-title">Dashboard</div>
           <p className="adm-page-sub">Welcome back, Samuel.</p>
         </div>
-        <a href="/" target="_blank" rel="noreferrer" className="adm-btn adm-btn--ghost" style={{ textDecoration: "none", display: "inline-flex", alignItems: "center", gap: "6px", padding: "10px 18px", fontSize: "8px" }}>
-          <Globe size={10} /> View Site
-        </a>
       </div>
 
       <div className="adm-stats-row">

@@ -3,12 +3,11 @@
 import { useState, useEffect, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
-import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
 import { toast } from "sonner";
 import {
   LayoutDashboard, BarChart3, FileText, Users, MessageSquare,
-  Mail, Phone, Star, LogOut, Globe, Menu,
+  Mail, Phone, Star,
 } from "lucide-react";
 
 // Import types
@@ -26,6 +25,7 @@ import { MailTab } from "./components/MailComponents";
 import { TplModal } from "./components/MailModals";
 import { WhatsApp } from "./components/WhatsAppTab";
 import { TestimonialsTab, TestimonialModal } from "./components/TestimonialsComponents";
+import { AdminTopbar } from "./components/AdminTopbar";
 
 const NAV: { id: Tab; label: string; Icon: React.ComponentType<{ size?: number }> }[] = [
   { id: "overview",     label: "Overview",      Icon: LayoutDashboard },
@@ -58,6 +58,8 @@ export default function AdminPage() {
   const [testimonials, setTestimonials] = useState<Testimonial[]>([]);
   const [confirm, setConfirm]     = useState<{ msg: string; fn: () => Promise<void> } | null>(null);
   const [navOpen, setNavOpen]     = useState(false);
+  const [lastSync, setLastSync]   = useState<Date | null>(null);
+  const [userEmail, setUserEmail] = useState<string | null>(null);
   const router = useRouter();
 
   const db = createClient();
@@ -115,34 +117,37 @@ export default function AdminPage() {
     setTestimonials(data ?? []);
   }, [db]);
 
-  const load = useCallback(async () => {
-    setLoading(true);
+  // Fetch everything without blanking the screen (used by the topbar refresh button)
+  const refresh = useCallback(async () => {
     await Promise.all([loadPosts(), loadSubs(), loadMsgs(), loadMail(), loadAnalytics(), loadTestimonials()]);
-    setLoading(false);
+    setLastSync(new Date());
   }, [loadPosts, loadSubs, loadMsgs, loadMail, loadAnalytics, loadTestimonials]);
 
+  const load = useCallback(async () => {
+    setLoading(true);
+    await refresh();
+    setLoading(false);
+  }, [refresh]);
+
   useEffect(() => { load(); }, [load]);
+
+  useEffect(() => {
+    db.auth.getUser().then(({ data }) => setUserEmail(data.user?.email ?? null));
+  }, [db]);
 
   const unreadMsgs   = msgs.filter((m) => !m.read).length;
   const unreadInbox  = inbox.filter((e) => !e.read).length;
 
   function ask(msg: string, fn: () => Promise<void>) { setConfirm({ msg, fn }); }
-  function go(t: Tab) { setTab(t); setNavOpen(false); }
+  function go(t: Tab, mailInbox?: boolean) {
+    setTab(t);
+    if (mailInbox) setMailSub("inbox");
+    setNavOpen(false);
+  }
+  const current = NAV.find((n) => n.id === tab) ?? NAV[0];
 
   return (
     <div className="adm-layout">
-      {/* Mobile header */}
-      <div className="adm-mobile-header">
-        <button className="adm-hamburger" onClick={() => setNavOpen(!navOpen)} aria-label="Menu">
-          <Menu size={18} />
-        </button>
-        <span className="adm-mobile-brand">
-          <Image src="/logo-mark.png" alt="" width={256} height={241} />
-          Dashboard
-        </span>
-        <Link href="/" className="adm-mobile-link" aria-label="Back to site"><Globe size={16} /></Link>
-      </div>
-
       {/* Sidebar */}
       <aside className={`adm-sidebar${navOpen ? " adm-sidebar--open" : ""}`}>
         <div className="adm-logo">
@@ -166,24 +171,25 @@ export default function AdminPage() {
             );
           })}
         </nav>
-        <div className="adm-sidebar-foot">
-          <Link href="/" className="adm-back-link">
-            <Globe size={10} /> Back to Site
-          </Link>
-          <button
-            onClick={handleLogout}
-            className="adm-btn adm-btn--ghost"
-            style={{ width: "100%", justifyContent: "center", fontSize: "11px", letterSpacing: ".08em", textTransform: "uppercase" }}
-          >
-            <LogOut size={12} /> Log Out
-          </button>
-        </div>
       </aside>
 
       {navOpen && <div className="adm-overlay-backdrop" onClick={() => setNavOpen(false)} />}
 
       {/* Main */}
       <main className="adm-main">
+        <AdminTopbar
+          tabLabel={current.label}
+          TabIcon={current.Icon}
+          onOpenNav={() => setNavOpen(true)}
+          unreadMsgs={unreadMsgs}
+          unreadInbox={unreadInbox}
+          onGo={go}
+          onNewPost={() => { setEditPost(null); setShowPost(true); }}
+          onRefresh={refresh}
+          lastSync={lastSync}
+          userEmail={userEmail}
+          onLogout={handleLogout}
+        />
         {loading ? (
           <div className="adm-loading"><div className="adm-loading-dot"/><div className="adm-loading-dot"/><div className="adm-loading-dot"/></div>
         ) : (
