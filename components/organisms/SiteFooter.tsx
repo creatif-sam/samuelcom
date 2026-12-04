@@ -59,8 +59,10 @@ export function SiteFooter() {
       <div className="sf-newsletter-container">
         <div className="sf-nl-wrapper">
           <div className="sf-nl-content">
-            <h3 className="sf-nl-heading">Subscribe to my newsletter</h3>
-            <p className="sf-nl-sub">Get my latest insights and thinking on leadership, intelligence, and transformation.</p>
+            <div className="sf-nl-text">
+              <h3 className="sf-nl-heading">Subscribe to my newsletter</h3>
+              <p className="sf-nl-sub">Get my latest insights and thinking on leadership, intelligence, and transformation.</p>
+            </div>
             <form className="sf-nl-form" onSubmit={handleSubscribe} noValidate>
               <input
                 type="text"
@@ -96,27 +98,6 @@ export function SiteFooter() {
                 </p>
               )}
             </form>
-          </div>
-        </div>
-
-        {/* ── FEATURE CARD ── */}
-        <div className="sf-feature-card">
-          <div className="sf-feature-content">
-            <h4 className="sf-feature-heading">Experience transformational growth</h4>
-            <p className="sf-feature-text">Join young African leaders in unlocking collective intelligence with your teams.</p>
-            <Link href="/contact" className="sf-feature-btn">Get in touch</Link>
-          </div>
-          <div className="sf-feature-graphic">
-            <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <circle cx="100" cy="100" r="80" stroke="rgba(124,143,252,0.2)" strokeWidth="1"/>
-              <circle cx="100" cy="100" r="60" stroke="rgba(124,143,252,0.3)" strokeWidth="1"/>
-              <circle cx="100" cy="100" r="40" stroke="rgba(124,143,252,0.4)" strokeWidth="1"/>
-              <circle cx="100" cy="100" r="5" fill="rgba(124,143,252,0.8)"/>
-              <circle cx="140" cy="80" r="3" fill="rgba(124,143,252,0.6)"/>
-              <circle cx="60" cy="120" r="3" fill="rgba(124,143,252,0.6)"/>
-              <circle cx="100" cy="40" r="3" fill="rgba(124,143,252,0.6)"/>
-              <circle cx="100" cy="160" r="3" fill="rgba(124,143,252,0.6)"/>
-            </svg>
           </div>
         </div>
       </div>

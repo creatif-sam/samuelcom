@@ -5,7 +5,6 @@ import Link from "next/link";
 import { Award } from "lucide-react";
 import { SiteFooter } from "@/components/organisms/SiteFooter";
 import { Navbar } from "@/components/organisms/Navbar";
-import { ConnectSection } from "@/components/organisms/ConnectSection";
 import { TestimonialsClient } from "@/components/organisms/TestimonialsClient";
 
 const css = `
@@ -861,7 +860,6 @@ export default function LeadershipPageClient() {
         {/* FOOTER */}
         <TestimonialsClient />
       </div>
-      <ConnectSection />
       <Suspense fallback={null}><SiteFooter /></Suspense>
     </>
   );

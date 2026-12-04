@@ -22,8 +22,9 @@ export function HeroSection() {
           Samuel <em>Kobina</em> Gyasi
         </h1>
         <p className="hb-desc">
-          Leader &amp; Group Intelligence Facilitator. I lead programs in collective intelligence and
-          technology, and I work with organisations and communities across Africa.
+          Leader &amp; Group Intelligence Facilitator. I coordinate programs and events in collective
+          intelligence, leadership and technology, and I work with organisations and communities
+          across Africa.
         </p>
 
         <div className="hb-stage">

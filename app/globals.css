@@ -1855,69 +1855,6 @@ body {
   margin-top: 8px;
 }
 
-/* ── CONNECT ── */
-/* The one fully blue section: trust + calm at the moment visitors decide to reach out */
-.connect-section {
-  position: relative;
-  overflow: hidden;
-  background:
-    radial-gradient(circle at 12% 18%, rgba(124, 143, 252, 0.45), transparent 42%),
-    radial-gradient(circle at 88% 85%, rgba(11, 18, 48, 0.45), transparent 50%),
-    linear-gradient(135deg, #3547d1 0%, #2a3aa8 55%, #1d2a86 100%);
-}
-.connect-section .section-inner { position: relative; }
-
-.connect-layout {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 100px;
-  align-items: center;
-}
-
-.connect-title {
-  font-family: var(--font-heading);
-  font-size: clamp(44px, 5vw, 72px);
-  font-weight: 900;
-  color: #ffffff;
-  line-height: 1;
-}
-
-.connect-title em { font-style: italic; font-weight: 400; color: #ffffff; }
-
-.connect-body {
-  font-size: 18px;
-  line-height: 1.8;
-  color: rgba(255, 255, 255, 0.85);
-  margin-top: 24px;
-}
-
-.connect-links { display: flex; flex-direction: column; gap: 2px; }
-
-.connect-link {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 28px 36px;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
-  color: #ffffff;
-  text-decoration: none;
-  font-family: var(--font-body);
-  font-size: 22px;
-  font-weight: 700;
-  transition: background 0.3s, color 0.3s, padding-left 0.3s;
-  cursor: pointer;
-}
-
-.connect-link:hover { background: #ffffff; color: #2a3aa8; padding-left: 48px; }
-
-.connect-link span {
-  font-family: var(--font-body);
-  font-size: 18px;
-}
-
 /* ── FOOTER ── */
 .site-footer {
   background: var(--black);
@@ -1967,7 +1904,6 @@ body {
   .pillars-grid     { grid-template-columns: 1fr; }
   .pillars-header   { flex-direction: column; align-items: flex-start; gap: 20px; }
   .pillars-sub      { text-align: left; }
-  .connect-layout   { grid-template-columns: 1fr; gap: 50px; }
   .section-inner    { padding: 0 30px; }
   .portfolio-nav    { padding: 20px 30px; }
   .site-footer      { padding: 30px; flex-direction: column; gap: 16px; text-align: center; }
@@ -1975,21 +1911,7 @@ body {
 }
 
 @media (max-width: 600px) {
-  .connect-link {
-    font-size: 18px;
-    padding: 20px 24px;
-  }
-  .connect-link span { font-size: 15px; }
-  .connect-body { font-size: 15px; }
   .section-inner { padding: 0 20px; }
-}
-
-@media (max-width: 440px) {
-  .connect-title { font-size: 38px; }
-  .connect-link {
-    font-size: 16px;
-    padding: 18px 20px;
-  }
 }
 
 /* ════════════════════════════════════════════════
@@ -2036,9 +1958,6 @@ body {
 
 /* Newsletter Container */
 .sf-newsletter-container {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 40px;
   margin-bottom: 80px;
 }
 
@@ -2051,7 +1970,10 @@ body {
 }
 
 .sf-nl-content {
-  margin-bottom: 32px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 480px);
+  gap: 48px;
+  align-items: center;
 }
 
 .sf-nl-heading {
@@ -2068,7 +1990,6 @@ body {
   font-size: 16px;
   color: rgba(245,243,239,0.6);
   line-height: 1.6;
-  margin-bottom: 24px;
 }
 
 .sf-nl-form {
@@ -2186,75 +2107,6 @@ body {
 }
 
 /* Feature Card */
-.sf-feature-card {
-  background: linear-gradient(135deg, #1a1a1a 0%, #121b45 100%);
-  border: 1px solid rgba(124,143,252,0.15);
-  border-radius: 16px;
-  padding: 40px;
-  position: relative;
-  overflow: hidden;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 32px;
-}
-
-.sf-feature-content {
-  flex: 1;
-  z-index: 2;
-}
-
-.sf-feature-heading {
-  font-family: var(--font-heading);
-  font-size: 28px;
-  font-weight: 700;
-  color: var(--white);
-  margin-bottom: 12px;
-  line-height: 1.3;
-}
-
-.sf-feature-text {
-  font-family: var(--font-body);
-  font-size: 15px;
-  color: rgba(245,243,239,0.6);
-  line-height: 1.6;
-  margin-bottom: 24px;
-}
-
-.sf-feature-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  background: var(--accent-strong);
-  color: #ffffff;
-  border: none;
-  font-family: var(--font-body);
-  font-size: 15px;
-  font-weight: 600;
-  padding: 12px 24px;
-  border-radius: 8px;
-  cursor: pointer;
-  text-decoration: none;
-  transition: background 0.3s;
-}
-
-.sf-feature-btn:hover {
-  background: var(--accent-strong-hover);
-}
-
-.sf-feature-graphic {
-  width: 200px;
-  height: 200px;
-  flex-shrink: 0;
-  opacity: 0.6;
-  z-index: 1;
-}
-
-.sf-feature-graphic svg {
-  width: 100%;
-  height: 100%;
-  animation: sf-rotate 20s linear infinite;
-}
 
 @keyframes sf-rotate {
   from { transform: rotate(0deg); }
@@ -2408,7 +2260,7 @@ body {
 
 /* Responsive */
 @media (max-width: 1024px) {
-  .sf-newsletter-container {
+  .sf-nl-content {
     grid-template-columns: 1fr;
     gap: 24px;
   }
@@ -2420,10 +2272,6 @@ body {
 
   .sf-links-grid {
     grid-template-columns: repeat(2, 1fr);
-  }
-
-  .sf-feature-graphic {
-    display: none;
   }
 }
 
@@ -2454,22 +2302,6 @@ body {
   .sf-nl-heading {
     font-size: 22px;
     word-wrap: break-word;
-  }
-
-  .sf-feature-card {
-    padding: 24px 20px;
-    width: 100%;
-    max-width: 100%;
-    box-sizing: border-box;
-  }
-
-  .sf-feature-heading {
-    font-size: 20px;
-    word-wrap: break-word;
-  }
-
-  .sf-feature-text {
-    font-size: 14px;
   }
 
   .sf-links-grid {
@@ -2523,14 +2355,6 @@ body {
     font-size: 14px;
     padding: 13px 20px;
   }
-
-  .sf-feature-card {
-    padding: 20px 16px;
-  }
-
-  .sf-feature-heading {
-    font-size: 18px;
-  }
 }
 
 /* Site Footer - Light Theme */
@@ -2568,23 +2392,6 @@ body {
 .light .sf-nl-btn:hover:not(:disabled) {
   background: #2a3aa8;
 }
-.light .sf-feature-card {
-  background: linear-gradient(135deg, #f5f3ef 0%, #e8e4de 100%);
-  border-color: rgba(84,108,250,0.2);
-}
-.light .sf-feature-heading {
-  color: #0a0a0a;
-}
-.light .sf-feature-text {
-  color: rgba(10,10,10,0.65);
-}
-.light .sf-feature-btn {
-  background: #3547d1;
-  color: #ffffff;
-}
-.light .sf-feature-btn:hover {
-  background: #2a3aa8;
-}
 .light .sf-brand-tagline {
   color: rgba(10,10,10,0.5);
 }
@@ -2620,7 +2427,6 @@ body {
   background: rgba(10,10,10,0.08);
   color: rgba(10,10,10,0.8);
 }
-
 
 /* ════════════════════════════════════════════════
    COOKIE BANNER
@@ -3568,7 +3374,6 @@ a.adm-btn { text-decoration: none; }
 .wid-card-num,
 .wid-card-org,
 .wid-title em,
-.connect-title em,
 .footer-emblem,
 .tl-eyebrow,
 .tl-main-title em,
@@ -3584,19 +3389,6 @@ a.adm-btn { text-decoration: none; }
   background-clip: text !important;
   color: transparent !important;
 }
-
-/* Gradient text would vanish on the blue Connect section — keep it white there */
-.connect-section .connect-title em {
-  background: none !important;
-  -webkit-text-fill-color: #ffffff !important;
-  color: #ffffff !important;
-}
-.connect-section .section-label {
-  background: none;
-  -webkit-text-fill-color: rgba(255, 255, 255, 0.85);
-  color: rgba(255, 255, 255, 0.85);
-}
-.connect-section .section-label::before { background: rgba(255, 255, 255, 0.6); }
 
 /* Reset gradient for pillar-cta when hovering to white */
 .pillar-cta:hover {
