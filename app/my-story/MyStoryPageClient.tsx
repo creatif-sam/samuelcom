@@ -6,7 +6,7 @@ import Link from "next/link";
 import { Navbar } from "@/components/organisms/Navbar";
 import { SiteFooter } from "@/components/organisms/SiteFooter";
 import styles from "./my-story.module.css";
-import { chapters, nowCards } from "./_my-story-data";
+import { chapters } from "./_my-story-data";
 import { Gallery } from "./_Gallery";
 
 export default function MyStoryPageClient() {
@@ -185,35 +185,6 @@ export default function MyStoryPageClient() {
 
         {/* -- GALLERY -- */}
         <Gallery />
-
-        {/* -- NOW SECTION -- */}
-        <section className={styles.mspNow}>
-          <div className={styles.mspNowInner}>
-            <p className={styles.mspNowEyebrow}>The Present Chapter</p>
-            <h2 className={styles.mspNowHeading}>What I Do Now</h2>
-            <div className={styles.mspNowGrid}>
-              {nowCards.map((card) => (
-                <div key={card.num} className={styles.mspNowCard}>
-                  <div className={styles.mspNowCardImg}>
-                    <Image
-                      src={card.image}
-                      alt={card.title}
-                      fill
-                      sizes="(max-width:900px) 100vw, 33vw"
-                      style={{ objectFit: "cover" }}
-                    />
-                  </div>
-                  <div className={styles.mspNowCardBody}>
-                    <div className={styles.mspNowCardNum}>{card.num}</div>
-                    <div className={styles.mspNowCardTitle}>{card.title}</div>
-                    <div className={styles.mspNowCardOrg}>{card.org}</div>
-                    <p className={styles.mspNowCardText}>{card.body}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
 
         {/* -- CTA -- */}
         <section className={styles.mspCta}>

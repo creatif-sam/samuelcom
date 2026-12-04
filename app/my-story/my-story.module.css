@@ -314,7 +314,7 @@
 }
 
 /* -- GALLERY -- */
-.mspGallery { padding: 110px 8% 120px; }
+.mspGallery { padding: 110px 8% 80px; }
 .mspGalleryInner { max-width: 1240px; margin: 0 auto; }
 .mspGalleryHeader { text-align: center; max-width: 620px; margin: 0 auto 56px; }
 .mspGalleryEyebrow {
@@ -488,104 +488,20 @@
 .mspLightboxPrev { left: 20px; }
 .mspLightboxNext { right: 20px; }
 
-/* -- NOW SECTION -- */
-.mspNow {
-  background: #0b1230;
-  padding: 100px 8%;
-}
-.mspNowInner { max-width: 1100px; margin: 0 auto; }
-.mspNowEyebrow {
-  font-family: var(--font-body);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.28em;
-  text-transform: uppercase;
-  color: #7c8ffc;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 18px;
-}
-.mspNowEyebrow::before {
-  content: "";
-  display: block;
-  width: 24px;
-  height: 1.5px;
-  background: #546cfa;
-}
-.mspNowHeading {
-  font-family: var(--font-heading);
-  font-size: clamp(28px, 4.5vw, 56px);
-  font-weight: 900;
-  line-height: 1;
-  letter-spacing: -0.03em;
-  color: #f5f3ef;
-  margin-bottom: 64px;
-}
-.mspNowGrid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
-}
-.mspNowCard {
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 16px;
-  overflow: hidden;
-  transition: border-color 0.3s, transform 0.3s;
-}
-.mspNowCard:hover {
-  border-color: rgba(84,108,250, 0.35);
-  transform: translateY(-4px);
-}
-.mspNowCardImg {
-  height: 220px;
-  position: relative;
-  overflow: hidden;
-  background: #1a1a1a;
-}
-.mspNowCardImg img {
-  object-fit: cover;
-  transition: transform 0.5s ease;
-}
-.mspNowCard:hover .mspNowCardImg img { transform: scale(1.06); }
-.mspNowCardBody { padding: 26px 26px 30px; }
-.mspNowCardNum {
-  font-family: var(--font-body);
-  font-size: 9px;
-  letter-spacing: 0.28em;
-  text-transform: uppercase;
-  color: #7c8ffc;
-  margin-bottom: 12px;
-}
-.mspNowCardTitle {
-  font-family: var(--font-heading);
-  font-size: 17px;
-  font-weight: 700;
-  color: #f5f3ef;
-  line-height: 1.3;
-  margin-bottom: 6px;
-}
-.mspNowCardOrg {
-  font-family: var(--font-body);
-  font-size: 11px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: rgba(245, 243, 239, 0.35);
-  margin-bottom: 14px;
-}
-.mspNowCardText {
-  font-family: var(--font-body);
-  font-size: 14px;
-  line-height: 1.75;
-  color: rgba(245, 243, 239, 0.55);
-}
-
 /* -- CTA SECTION -- */
 .mspCta {
-  padding: 96px 8%;
+  padding: 0 8% 96px;
   text-align: center;
   background: #f5f3ef;
+}
+/* Thin rule separating the closing call-to-action from the gallery above */
+.mspCta::before {
+  content: '';
+  display: block;
+  max-width: 1240px;
+  height: 1px;
+  margin: 0 auto 80px;
+  background: rgba(11, 18, 48, 0.1);
 }
 .mspCtaLabel {
   font-family: var(--font-body);
@@ -701,8 +617,7 @@
     transition: none;
   }
   .mspHeroScroll::after { animation: none; }
-  .mspChImgWrap img,
-  .mspNowCardImg img { transition: none; }
+  .mspChImgWrap img { transition: none; }
   .mspGalleryTile { opacity: 1; transform: none; transition: none; }
   .mspGalleryTile img { transition: none; }
   .mspLightbox,
@@ -723,7 +638,7 @@
   .mspChImgWrap { aspect-ratio: 16 / 9; }
   .mspChInset { width: 28%; left: 12px; bottom: -28px; padding: 6px 6px 0; }
   .mspChInsetWide { width: 40%; }
-  .mspGallery { padding: 80px 6% 90px; }
+  .mspGallery { padding: 80px 6% 56px; }
   .mspGalleryGrid { columns: 2; column-gap: 10px; }
   .mspGalleryTile { margin-bottom: 10px; border-radius: 10px; }
   .mspGalleryCaption { opacity: 1; transform: none; font-size: 11px; left: 10px; bottom: 8px; }
@@ -732,16 +647,14 @@
   .mspLightboxNav { top: auto; bottom: 20px; margin-top: 0; width: 44px; height: 44px; }
   .mspLightboxImg { max-height: calc(100vh - 180px); }
   .mspChInset figcaption { font-size: 0.7rem; padding: 4px 0 6px; }
-  .mspNowGrid { grid-template-columns: 1fr; gap: 20px; }
-  .mspNowCardImg { height: 200px; }
 }
 @media (max-width: 640px) {
   .mspHero { padding-top: 110px; }
   .mspHeroContent { padding: 0 6% 64px; }
   .mspChapters { padding: 0 6%; }
   .mspIntro { padding: 48px 6%; flex-direction: column; }
-  .mspNow { padding: 72px 6%; }
-  .mspCta { padding: 72px 6%; }
+  .mspCta { padding: 0 6% 72px; }
+  .mspCta::before { margin-bottom: 56px; }
   .mspIntroStats { justify-content: center; }
   .backToTop { bottom: 20px; right: 20px; }
 }

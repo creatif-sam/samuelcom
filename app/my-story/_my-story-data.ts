@@ -12,14 +12,6 @@ export interface Chapter {
   quote: string | null;
 }
 
-export interface NowCard {
-  num: string;
-  title: string;
-  org: string;
-  body: string;
-  image: string;
-}
-
 export const chapters: Chapter[] = [
   {
     year: "1999",
@@ -93,7 +85,7 @@ export const chapters: Chapter[] = [
     },
     body: [
       "At the School of Collective Intelligence (SCI) in Rabat, Samuel completed a Master's programme that combined data science, organisational theory, and facilitation. Every module asked how groups think, decide, and create together.",
-      "He also took on leadership roles during the programme. At the School of Collective Intelligence, he was School Ambassador from December 2023 to July 2025. From October 2024 to June 2025, he moderated SCI Talk, a weekly talk where researchers and practitioners present their work on the science of collective intelligence.",
+      "He also took on leadership roles during the programme. He was School Ambassador from December 2023 to July 2025. From October 2024 to June 2025, he moderated SCI Talk, a weekly talk where researchers and practitioners present their work on the science of collective intelligence.",
       "He was class delegate for his cohort. As Academic Affairs Delegate of the International Students Club at UM6P, he led work that earned him the Innovation Award.",
       "From September 2024 to August 2025, he was Financial Secretary of GHASAM, the Ghanaian Students Association. He helped set up the GHASAM E-Fund, which raised nearly 20,000 MAD for student emergencies and loans. He formed the GHASAM Financial Committee to make the association's finances more accountable and transparent. He also replaced Excel spreadsheets with short PDF reports that students could read easily.",
       "He co-founded and served as President of the Collective Intelligence Consortium, a student-led organisation that trains students to facilitate collective intelligence and grow as leaders.",
@@ -113,29 +105,5 @@ export const chapters: Chapter[] = [
       "At the Église Évangélique au Maroc (EEAM) in Rabat, a congregation of some 450 members, he serves as an elder and Vice President of the Presbyteral Council, and mentors the intercession and library teams. Outside these roles, he mentors people working through the same questions of purpose, fulfilment, leadership, and faith that he once faced alone.",
     ],
     quote: null,
-  },
-];
-
-export const nowCards: NowCard[] = [
-  {
-    num: "01",
-    title: "Junior Program Officer",
-    org: "School of Collective Intelligence | UM6P, Morocco",
-    body: "I design and coordinate programs on collective intelligence, and I guide students through career development, seminars, and projects with other institutions.",
-    image: "/jpo.webp",
-  },
-  {
-    num: "02",
-    title: "Group Intelligence Facilitator",
-    org: "Practitioner",
-    body: "I use the science of collective intelligence to help groups hear every view, work through complex problems, and reach decisions they all stand behind.",
-    image: "/group-intelligence-facilitator.webp",
-  },
-  {
-    num: "03",
-    title: "Mentor",
-    org: "Personal Ministry",
-    body: "I walk alongside people working through questions of purpose, leadership, and identity. It is my way of giving back what others once gave me.",
-    image: "/personal-ministry.webp",
   },
 ];
