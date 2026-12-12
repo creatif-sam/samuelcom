@@ -498,7 +498,7 @@ export default function LeadershipPageClient() {
             <div className="timeline-item">
               <div className="timeline-dot" />
               <div className="timeline-card">
-                <div className="tl-period">Present</div>
+                <div className="tl-period">October 2026 - Present</div>
                 <div className="tl-role">Vice President</div>
                 <div className="tl-org">Conseil Presbytéral, Église Évangélique au Maroc</div>
                 <div className="tl-location">Parish of Rabat · Morocco</div>
