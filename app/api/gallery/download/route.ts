@@ -5,7 +5,7 @@ export const runtime = "nodejs";
 
 // Only our own photos can be fetched: built-in files under /public, or uploads
 // in the site's Supabase storage. Anything else is refused (no open proxy).
-const LOCAL = /^\/(gallery|my-story)\/[\w.-]+\.(webp|png|jpe?g)$|^\/photo-hero\.png$/i;
+const LOCAL = /^\/(gallery|my-story)\/[\w.-]+\.(webp|png|jpe?g)$/i;
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL?.replace(/\/$/, "");
 const REMOTE_PREFIX = supabaseUrl ? `${supabaseUrl}/storage/v1/object/public/main_blog_images/gallery/` : null;
 

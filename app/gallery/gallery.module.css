@@ -103,8 +103,6 @@
 }
 .tileImg img { display: block; width: 100%; height: auto; }
 .tileImg:focus-visible { outline: 3px solid #546cfa; outline-offset: -3px; }
-/* The transparent cut-out sits on a soft brand backdrop */
-.cutout { background: radial-gradient(circle at 50% 40%, rgba(124, 143, 252, 0.35), rgba(53, 71, 209, 0.12) 70%); }
 
 .tileFoot {
   display: flex;

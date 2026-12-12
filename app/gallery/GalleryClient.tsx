@@ -89,7 +89,7 @@ export function GalleryClient({ photos }: { photos: Photo[] }) {
         </h1>
         <p className={styles.sub}>
           Download photos of Samuel for event flyers, programmes, posters and articles. Each download is a
-          full-quality JPG; the cut-out portrait comes as a transparent PNG.
+          full-quality image file.
         </p>
         <p className={styles.note}>
           Free to use when promoting an event Samuel is part of or writing about his work. Please don&apos;t
@@ -129,7 +129,6 @@ export function GalleryClient({ photos }: { photos: Photo[] }) {
                 width={p.width}
                 height={p.height}
                 sizes="(max-width:640px) 100vw, (max-width:1100px) 50vw, 33vw"
-                className={p.src.endsWith(".png") ? styles.cutout : undefined}
               />
             </button>
             <figcaption className={styles.tileFoot}>

@@ -13,16 +13,6 @@ function categorise(alt: string): GalleryCategory {
   return "event";
 }
 
-/** Portrait cut-out used in the hero: transparent PNG, handy for flyers. */
-const HERO_CUTOUT: Photo = {
-  src: "/photo-hero.png",
-  width: 642,
-  height: 820,
-  alt: "Portrait of Samuel Kobina Gyasi on a transparent background",
-  caption: "Cut-out portrait · transparent PNG",
-  category: "headshot",
-};
-
 export const BUILT_IN_PHOTOS: Photo[] = builtInPhotos.map((p) => ({ ...p, category: categorise(p.alt) }));
 
 interface GalleryRow {
@@ -58,8 +48,8 @@ export async function getUploadedPhotos(): Promise<Photo[]> {
   }
 }
 
-/** Everything on /gallery: uploads first, then the built-in set, with the cut-out portrait among the headshots. */
+/** Everything on /gallery: uploads first, then the built-in set. */
 export async function getAllPhotos(): Promise<Photo[]> {
   const uploaded = await getUploadedPhotos();
-  return [...uploaded, HERO_CUTOUT, ...BUILT_IN_PHOTOS];
+  return [...uploaded, ...BUILT_IN_PHOTOS];
 }
