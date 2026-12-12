@@ -4,13 +4,14 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { Post, CAT_META, CAT_GRADIENTS } from "./_blog-types";
+import { postPath } from "@/lib/blog-paths";
 
 export function FeaturedPost({ post }: { post: Post }) {
   const meta = CAT_META[post.category];
 
   return (
     <div className="blgp-featured-wrap">
-      <Link href={`/${post.category}/blog/${post.slug}`} className="blgp-featured">
+      <Link href={postPath(post.category, post.slug)} className="blgp-featured">
         {post.featured_image_url ? (
           <Image
             src={post.featured_image_url}

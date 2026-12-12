@@ -11,6 +11,13 @@ const nextConfig: NextConfig = {
       ? [{ protocol: "https", hostname: supabaseHostname, pathname: "/storage/v1/object/public/**" }]
       : [],
   },
+  // Intellectuality was renamed to Digital Technologies; keep old links working.
+  async redirects() {
+    return [
+      { source: "/intellectuality/blog", destination: "/digital-technologies/blog", permanent: true },
+      { source: "/intellectuality/blog/:slug", destination: "/digital-technologies/blog/:slug", permanent: true },
+    ];
+  },
 };
 
 export default nextConfig;

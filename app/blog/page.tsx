@@ -8,11 +8,11 @@ export const revalidate = 300;
 export const metadata: Metadata = {
   title: "Blog",
   description:
-    "Writings on leadership, intellectuality, and transformation by Samuel Kobina Gyasi.",
+    "Writings on leadership, digital technologies, and transformation by Samuel Kobina Gyasi.",
   alternates: { canonical: "/blog" },
   openGraph: {
     title: "Blog | Samuel Kobina Gyasi",
-    description: "Writings on leadership, intellectuality, and transformation by Samuel Kobina Gyasi.",
+    description: "Writings on leadership, digital technologies, and transformation by Samuel Kobina Gyasi.",
     url: "/blog",
   },
 };

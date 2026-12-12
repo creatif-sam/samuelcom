@@ -10,7 +10,7 @@ const pillars = [
       "I lead as a servant first, and my aim is to help others become leaders themselves. Since my first leadership role at ten, I have learned that people follow character more than position.",
   },
   {
-    name: "Intellectuality",
+    name: "Digital Technologies",
     description:
       "I study how data science, AI, and groups of people can work together, and I value evidence and honest reasoning. I use technology as a tool to help people and institutions make better decisions.",
   },

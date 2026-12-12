@@ -8,9 +8,9 @@ import { Navbar } from "@/components/organisms/Navbar";
 export const revalidate = 300;
 
 export const metadata: Metadata = {
-  title: "Intellectuality Blog",
+  title: "Digital Technologies Blog",
   description:
-    "Essays on collective intelligence, scholarship, and the bridge between ancient wisdom and modern thought. By Samuel Kobina Gyasi.",
+    "Essays on digital technologies: data, AI and collective intelligence, and how they help people and institutions decide better. By Samuel Kobina Gyasi.",
 };
 
 interface Post {
@@ -23,7 +23,7 @@ interface Post {
   featured_image_url: string | null;
 }
 
-export default async function IntellectualityBlogPage() {
+export default async function DigitalTechnologiesBlogPage() {
   let posts: Post[] = [];
   try {
     const supabase = createAnonClient();
@@ -50,7 +50,7 @@ export default async function IntellectualityBlogPage() {
           <span>›</span>
           <Link href="/blog">Blog</Link>
           <span>›</span>
-          <span>Intellectuality</span>
+          <span>Digital Technologies</span>
         </nav>
 
         {/* Page header */}
@@ -60,7 +60,7 @@ export default async function IntellectualityBlogPage() {
             Ideas That <em>Matter</em>
           </h1>
           <p className="ib-subtitle">
-            On collective intelligence, scholarship, and the relentless pursuit of understanding.
+            On data, AI and collective intelligence, and how technology helps people decide better.
           </p>
         </header>
 
@@ -72,7 +72,7 @@ export default async function IntellectualityBlogPage() {
             <>
               {/* Featured post */}
               {featured && (
-                <Link href={`/intellectuality/blog/${featured.slug}`} className="ib-featured">
+                <Link href={`/digital-technologies/blog/${featured.slug}`} className="ib-featured">
                   {featured.featured_image_url && (
                     <div className="ib-featured-img">
                       <Image
@@ -86,7 +86,7 @@ export default async function IntellectualityBlogPage() {
                     </div>
                   )}
                   <div className="ib-featured-body">
-                    <div className="ib-card-label">Intellectuality</div>
+                    <div className="ib-card-label">Digital Technologies</div>
                     <h2 className="ib-featured-title">{featured.title}</h2>
                     {featured.excerpt && <p className="ib-featured-excerpt">{featured.excerpt}</p>}
                     <div className="ib-card-meta">
@@ -103,7 +103,7 @@ export default async function IntellectualityBlogPage() {
               {rest.length > 0 && (
                 <div className="ib-grid">
                   {rest.map((post) => (
-                    <Link key={post.id} href={`/intellectuality/blog/${post.slug}`} className="ib-card">
+                    <Link key={post.id} href={`/digital-technologies/blog/${post.slug}`} className="ib-card">
                       {post.featured_image_url && (
                         <div className="ib-card-img">
                           <Image
@@ -116,7 +116,7 @@ export default async function IntellectualityBlogPage() {
                         </div>
                       )}
                       <div className="ib-card-body">
-                        <div className="ib-card-label">Intellectuality</div>
+                        <div className="ib-card-label">Digital Technologies</div>
                         <h2 className="ib-card-title">{post.title}</h2>
                         {post.excerpt && <p className="ib-card-excerpt">{post.excerpt}</p>}
                         <div className="ib-card-meta">
@@ -140,7 +140,7 @@ export default async function IntellectualityBlogPage() {
 }
 
 const blogCss = `
-/* ── Intellectuality blog listing ──────────────────────────── */
+/* ── Digital Technologies blog listing ──────────────────────────── */
 .ib-page {
   
   --paper: var(--surface);

@@ -11,7 +11,7 @@ export interface Post {
 
 export const CAT_META: Record<string, { label: string; color: string; bg: string }> = {
   leadership:      { label: "Leadership",      color: "#b45309", bg: "#fef3c7" },
-  intellectuality: { label: "Intellectuality", color: "#1d4ed8", bg: "#dbeafe" },
+  intellectuality: { label: "Digital Technologies", color: "#1d4ed8", bg: "#dbeafe" },
   transformation:  { label: "Transformation",  color: "#be123c", bg: "#fce7f3" },
 };
 

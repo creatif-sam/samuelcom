@@ -3,8 +3,9 @@
 import { useState, useRef, useEffect, useCallback } from "react";
 import { toast } from "sonner";
 import { Plus, Pencil, Trash2, X, Upload, Search, ExternalLink } from "lucide-react";
-import { BlogPost, CATEGORIES, slugify } from "./types";
+import { BlogPost, CATEGORIES, CATEGORY_LABEL, slugify } from "./types";
 import { createClient } from "@/lib/supabase/client";
+import { postPath } from "@/lib/blog-paths";
 
 // ── IMAGE UPLOAD HELPER ───────────────────────────────────────────────────
 async function uploadImage(file: File): Promise<string> {
@@ -153,7 +154,7 @@ export function PostsTab({ posts, onNew, onEdit, onDelete, onToggle }: {
           </select>
           <select className="adm-select" value={category} onChange={(e) => setCategory(e.target.value)} aria-label="Filter by category">
             <option value="all">All categories</option>
-            {CATEGORIES.map((c) => <option key={c} value={c}>{c.charAt(0).toUpperCase() + c.slice(1)}</option>)}
+            {CATEGORIES.map((c) => <option key={c} value={c}>{CATEGORY_LABEL[c]}</option>)}
           </select>
         </div>
       )}
@@ -169,16 +170,16 @@ export function PostsTab({ posts, onNew, onEdit, onDelete, onToggle }: {
                 <tr key={p.id}>
                   <td style={{ color: "#0f172a", maxWidth: "240px" }}>
                     <div style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{p.title}</div>
-                    <div style={{ fontSize: "12px", color: "rgba(15,23,42,.45)", fontFamily: "var(--font-body)", marginTop: "2px" }}>/{p.category}/blog/{p.slug}</div>
+                    <div style={{ fontSize: "12px", color: "rgba(15,23,42,.45)", fontFamily: "var(--font-body)", marginTop: "2px" }}>{postPath(p.category, p.slug)}</div>
                   </td>
-                  <td style={{ textTransform: "capitalize" }}>{p.category}</td>
+                  <td>{CATEGORY_LABEL[p.category] ?? p.category}</td>
                   <td><span className={`adm-badge ${p.published ? "adm-badge--published" : "adm-badge--draft"}`}>{p.published ? "Published" : "Draft"}</span></td>
                   <td>{new Date(p.created_at).toLocaleDateString("en-GB")}</td>
                   <td>
                     <div className="adm-action-row">
                       <button className="adm-btn adm-btn--ghost adm-btn--sm" onClick={() => onToggle(p.id, !p.published)}>{p.published ? "Unpublish" : "Publish"}</button>
                       {p.published && (
-                        <a className="adm-btn adm-btn--ghost adm-btn--sm" href={`/${p.category}/blog/${p.slug}`} target="_blank" rel="noopener noreferrer" title="View live post" aria-label={`View "${p.title}" on the site`}>
+                        <a className="adm-btn adm-btn--ghost adm-btn--sm" href={postPath(p.category, p.slug)} target="_blank" rel="noopener noreferrer" title="View live post" aria-label={`View "${p.title}" on the site`}>
                           <ExternalLink size={13} />
                         </a>
                       )}
@@ -350,11 +351,11 @@ export function PostModal({ post, posts, onClose, onSave, db }: {
             </div>
             <div className="adm-field"><label className="adm-label">Category *</label>
               <select className="adm-select" value={form.category} onChange={(e) => setF("category", e.target.value)}>
-                {CATEGORIES.map((c) => <option key={c} value={c}>{c.charAt(0).toUpperCase() + c.slice(1)}</option>)}
+                {CATEGORIES.map((c) => <option key={c} value={c}>{CATEGORY_LABEL[c]}</option>)}
               </select>
             </div>
           </div>
-          <p className="adm-hint" style={{ marginTop: "-8px" }}>Address: /{form.category}/blog/{form.slug || "your-slug"}</p>
+          <p className="adm-hint" style={{ marginTop: "-8px" }}>Address: {postPath(form.category, form.slug || "your-slug")}</p>
           {duplicateSlug && <p className="adm-warn adm-warn--error">Another {form.category} post already uses this slug. Choose a different one.</p>}
           {liveAddressChanges && !duplicateSlug && (
             <p className="adm-warn">This post is live. Changing the slug or category changes its address, so links people have already shared will stop working.</p>

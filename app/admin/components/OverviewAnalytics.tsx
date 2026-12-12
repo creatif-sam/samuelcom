@@ -2,6 +2,7 @@
 
 import { ExternalLink } from "lucide-react";
 import type { BlogPost, Subscriber, Message, EmailLog, AnalyticsData, Tab } from "./types";
+import { CATEGORY_LABEL } from "./types";
 
 // One bar per day; a date label every 5th day keeps 30 labels from colliding
 function MiniBarChart({ data }: { data: { date: string; count: number }[] }) {
@@ -85,7 +86,7 @@ export function OverviewTab({ posts, subs, msgs, logs, analytics, pendingTestimo
             {posts.slice(0, 5).map((p) => (
               <tr key={p.id}>
                 <td style={{ color: "#0f172a" }}>{p.title}</td>
-                <td style={{ textTransform: "capitalize" }}>{p.category}</td>
+                <td>{CATEGORY_LABEL[p.category] ?? p.category}</td>
                 <td><span className={`adm-badge ${p.published ? "adm-badge--published" : "adm-badge--draft"}`}>{p.published ? "Published" : "Draft"}</span></td>
                 <td>{new Date(p.created_at).toLocaleDateString("en-GB")}</td>
               </tr>

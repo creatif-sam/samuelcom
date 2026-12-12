@@ -3,12 +3,13 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Post, CAT_META, CAT_GRADIENTS, fmtCard } from "./_blog-types";
+import { postPath } from "@/lib/blog-paths";
 
 export function PostCard({ post }: { post: Post }) {
   const meta = CAT_META[post.category];
 
   return (
-    <Link href={`/${post.category}/blog/${post.slug}`} className="blgp-card">
+    <Link href={postPath(post.category, post.slug)} className="blgp-card">
       <div className="blgp-card-img">
         {post.featured_image_url ? (
           <Image

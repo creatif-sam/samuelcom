@@ -22,10 +22,11 @@ const cards = [
   },
   {
     num: "03",
-    img: "/personal-ministry.webp",
-    alt: "Personal Ministry",
+    img: "/gallery/ghasam.webp",
+    alt: "Samuel speaking to a group at a GHASAM gathering",
+    pos: "center 30%",
     title: "Mentor",
-    org: "Personal Ministry",
+    org: "Personal Initiative",
     body: "I walk alongside people working through questions of purpose, leadership, and identity. It is my way of giving back what others once gave me.",
   },
 ];
@@ -83,6 +84,7 @@ export function WhatIDoSection() {
                   fill
                   sizes="(max-width: 768px) 100vw, 33vw"
                   className="widc-photo"
+                  style={"pos" in card ? { objectPosition: card.pos } : undefined}
                 />
                 <div className="widc-photo-overlay" />
                 <span className="widc-num">{card.num}</span>

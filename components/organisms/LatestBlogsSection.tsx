@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { createAnonClient } from "@/lib/supabase/anon";
+import { postPath } from "@/lib/blog-paths";
 
 interface BlogPost {
   id: string;
@@ -15,7 +16,7 @@ interface BlogPost {
 
 const CAT_MAP: Record<string, { label: string; color: string }> = {
   leadership: { label: "Leadership", color: "var(--accent-text)" },
-  intellectuality: { label: "Intellectuality", color: "var(--accent-text)" },
+  intellectuality: { label: "Digital Technologies", color: "var(--accent-text)" },
   transformation: { label: "Transformation", color: "var(--accent-text)" },
 };
 
@@ -67,7 +68,7 @@ export async function LatestBlogsSection() {
             return (
               <Link
                 key={post.id}
-                href={`/${post.category}/blog/${post.slug}`}
+                href={postPath(post.category, post.slug)}
                 className="lbs-card"
               >
                 {post.featured_image_url && (

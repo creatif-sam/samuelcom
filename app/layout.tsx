@@ -24,7 +24,7 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://samuelgyasi.com";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Samuel Gyasi | Leadership · Intellectuality · Transformation",
+    default: "Samuel Gyasi | Leadership · Digital Technologies · Transformation",
     template: "%s | Samuel Kobina Gyasi",
   },
   description:
@@ -57,7 +57,7 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: siteUrl,
     siteName: "Samuel Kobina Gyasi",
-    title: "Samuel Kobina Gyasi | Leadership · Intellectuality · Transformation",
+    title: "Samuel Kobina Gyasi | Leadership · Digital Technologies · Transformation",
     description:
       "Leader & Group Intelligence Facilitator. I coordinate programs and events in collective intelligence, leadership and technology, and I work with organisations and communities across Africa.",
     firstName: "Samuel",
@@ -113,7 +113,7 @@ const jsonLd = {
     "Collective Intelligence",
     "Group Intelligence",
     "Transformation",
-    "Intellectuality",
+    "Digital Technologies",
     "Data Science",
     "Community Development",
     "Organizational Development",

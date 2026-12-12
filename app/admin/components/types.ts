@@ -61,6 +61,12 @@ export type Tab = "overview" | "analytics" | "posts" | "subscribers" | "messages
 export type MailSubTab = "compose" | "inbox" | "sent" | "templates";
 
 export const CATEGORIES = ["leadership", "intellectuality", "transformation"] as const;
+/** Display names. The stored value stays "intellectuality" so existing posts keep working; see lib/blog-paths.ts for its address. */
+export const CATEGORY_LABEL: Record<string, string> = {
+  leadership: "Leadership",
+  intellectuality: "Digital Technologies",
+  transformation: "Transformation",
+};
 
 export function slugify(t: string) {
   return t.toLowerCase().replace(/[^a-z0-9\s-]/g, "").replace(/\s+/g, "-").slice(0, 80);

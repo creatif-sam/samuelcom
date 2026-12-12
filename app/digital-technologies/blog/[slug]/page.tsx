@@ -27,7 +27,7 @@ export async function generateMetadata(
   const { slug } = await params;
   const data = await getPost(slug);
   return {
-    title: data ? `${data.title} | Intellectuality` : "Intellectuality Blog",
+    title: data ? `${data.title} | Digital Technologies` : "Digital Technologies Blog",
     description: data?.excerpt ?? "Essays by Samuel Kobina Gyasi.",
   };
 }
@@ -52,7 +52,7 @@ function toSpotifyEmbed(url: string): string {
   return url.replace("open.spotify.com/", "open.spotify.com/embed/");
 }
 
-export default async function IntellectualityPostPage(
+export default async function DigitalTechnologiesPostPage(
   { params }: { params: Promise<{ slug: string }> }
 ) {
   const { slug } = await params;
@@ -73,7 +73,7 @@ export default async function IntellectualityPostPage(
           <span>›</span>
           <Link href="/blog">Blog</Link>
           <span>›</span>
-          <Link href="/intellectuality/blog">Intellectuality</Link>
+          <Link href="/digital-technologies/blog">Digital Technologies</Link>
           <span>›</span>
           <span>{post.title}</span>
         </nav>
@@ -95,7 +95,7 @@ export default async function IntellectualityPostPage(
         <article className="ib-article">
           {/* Header */}
           <header className="ib-art-head">
-            <div className="ib-art-label">Intellectuality · Essays &amp; Thinking</div>
+            <div className="ib-art-label">Digital Technologies · Essays &amp; Thinking</div>
             <h1 className="ib-art-title">{post.title}</h1>
             {post.excerpt && <p className="ib-art-excerpt">{post.excerpt}</p>}
             <div className="ib-art-meta">
@@ -155,7 +155,7 @@ export default async function IntellectualityPostPage(
 
           {/* Back link */}
           <div className="ib-back">
-            <Link href="/intellectuality/blog">← Back to Intellectuality Blog</Link>
+            <Link href="/digital-technologies/blog">← Back to Digital Technologies Blog</Link>
           </div>
         </article>
       </main>
@@ -166,7 +166,7 @@ export default async function IntellectualityPostPage(
 }
 
 const postCss = `
-/* ── Intellectuality single post ───────────────────────────── */
+/* ── Digital Technologies single post ───────────────────────────── */
 .ib-post {
   
   --paper: var(--surface);

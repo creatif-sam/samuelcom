@@ -1,7 +1,11 @@
 import type { MetadataRoute } from "next";
 import { createAnonClient } from "@/lib/supabase/anon";
+import { postPath } from "@/lib/blog-paths";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://samuelgyasi.com";
+
+// Rebuild hourly so newly published posts appear (otherwise the post list is frozen at build time).
+export const revalidate = 3600;
 
 const staticRoutes = [
   "",
@@ -12,7 +16,7 @@ const staticRoutes = [
   "/links",
   "/blog",
   "/leadership/blog",
-  "/intellectuality/blog",
+  "/digital-technologies/blog",
   "/transformation/blog",
   "/privacy-policy",
 ];
@@ -31,7 +35,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       .eq("published", true);
 
     const postEntries: MetadataRoute.Sitemap = (data ?? []).map((post) => ({
-      url: `${siteUrl}/${post.category}/blog/${post.slug}`,
+      url: `${siteUrl}${postPath(post.category, post.slug)}`,
       lastModified: new Date(post.created_at),
     }));
 
