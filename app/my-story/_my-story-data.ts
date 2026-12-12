@@ -102,7 +102,8 @@ export const chapters: Chapter[] = [
     imageSide: "left",
     body: [
       "Today, Samuel is a Junior Program Officer at the School of Collective Intelligence, UM6P. He helps students develop their careers and runs programmes that help teams and organisations think and decide together.",
-      "At the Église Évangélique au Maroc (EEAM) in Rabat, a congregation of some 450 members, he serves as an elder and Vice President of the Presbyteral Council, and mentors the intercession and library teams. Outside these roles, he mentors people working through the same questions of purpose, fulfilment, leadership, and faith that he once faced alone.",
+      "Alongside this work, in 2026 he began an MBA in Strategic Marketing, Management and Digital Transformation at UM5 Business School in Rabat, a programme that runs to 2028.",
+      "At the Église Évangélique au Maroc (EEAM), Parish of Rabat, a congregation of some 450 members, he serves as an elder and Vice President of the Conseil Presbytéral (Presbyteral Council), and mentors the intercession and library teams. Outside these roles, he mentors people working through the same questions of purpose, fulfilment, leadership, and faith that he once faced alone.",
     ],
     quote: null,
   },

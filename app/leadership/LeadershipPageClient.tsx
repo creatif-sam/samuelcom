@@ -230,6 +230,13 @@ body.on-ldp .cursor-ring {
   letter-spacing: .2em; color: var(--gray); text-transform: uppercase; margin-top: 6px;
 }
 .ldp .edu-location { font-size: 14px; color: var(--gray); margin-top: 4px; font-style: italic; }
+/* Current programme: full width above the completed degrees */
+.ldp .edu-card--current { grid-column: 1 / -1; }
+.ldp .edu-status {
+  display: inline-block; margin-bottom: 14px; padding: 4px 12px; border-radius: 999px;
+  font-family: var(--font-body); font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--gold); border: 1px solid currentColor;
+}
 
 /* ── AWARDS ── */
 .ldp #awards { background: var(--bg); }
@@ -491,6 +498,16 @@ export default function LeadershipPageClient() {
             <div className="timeline-item">
               <div className="timeline-dot" />
               <div className="timeline-card">
+                <div className="tl-period">Present</div>
+                <div className="tl-role">Vice President</div>
+                <div className="tl-org">Conseil Presbytéral, Église Évangélique au Maroc</div>
+                <div className="tl-location">Parish of Rabat · Morocco</div>
+              </div>
+            </div>
+
+            <div className="timeline-item">
+              <div className="timeline-dot" />
+              <div className="timeline-card">
                 <div className="tl-period">October 2024 - October 2025</div>
                 <div className="tl-role">President</div>
                 <div className="tl-org">Collective Intelligence Consortium</div>
@@ -644,6 +661,13 @@ export default function LeadershipPageClient() {
           </div>
 
           <div className="edu-grid">
+            <div className="edu-card edu-card--current">
+              <div className="edu-status">In progress</div>
+              <div className="edu-degree">MBA in Strategic Marketing, Management and Digital Transformation</div>
+              <div className="edu-school">UM5 Business School</div>
+              <div className="edu-period">2026 – 2028</div>
+              <div className="edu-location">Rabat, Morocco</div>
+            </div>
             <div className="edu-card">
               <div className="edu-degree">MSc. Collective Intelligence</div>
               <div className="edu-school">University Mohammed VI Polytechnic</div>
