@@ -354,6 +354,16 @@
 }
 
 /* Masonry columns keep each photo at its natural shape */
+.mspGalleryLink { margin-top: 18px; }
+.mspGalleryLink a {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  color: #3547d1;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.mspGalleryLink a:hover { color: #2a3aa8; }
 .mspGalleryGrid { columns: 4 240px; column-gap: 16px; }
 .mspGalleryTile {
   position: relative;

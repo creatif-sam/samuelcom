@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useEffect, useRef, useMemo, useState } from "react";
 import Image from "next/image";
@@ -8,8 +8,9 @@ import { SiteFooter } from "@/components/organisms/SiteFooter";
 import styles from "./my-story.module.css";
 import { chapters } from "./_my-story-data";
 import { Gallery } from "./_Gallery";
+import type { GalleryPhoto } from "./_gallery-data";
 
-export default function MyStoryPageClient() {
+export default function MyStoryPageClient({ uploadedPhotos = [] }: { uploadedPhotos?: GalleryPhoto[] }) {
   const chapterRefs = useRef<(HTMLDivElement | null)[]>([]);
   const [showBackToTop, setShowBackToTop] = useState(false);
 
@@ -184,7 +185,7 @@ export default function MyStoryPageClient() {
         </div>
 
         {/* -- GALLERY -- */}
-        <Gallery />
+        <Gallery uploaded={uploadedPhotos} />
 
         {/* -- CTA -- */}
         <section className={styles.mspCta}>

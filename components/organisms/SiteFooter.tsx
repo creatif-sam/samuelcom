@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useState, useRef } from "react";
 import Image from "next/image";
@@ -9,6 +9,7 @@ const quickLinks = [
   { href: "/",                label: "Home"           },
   { href: "/my-story",        label: "My Story"       },
   { href: "/blog",            label: "Blog"           },
+  { href: "/gallery",         label: "Gallery"        },
   { href: "/contact",         label: "Contact"        },
 ];
 

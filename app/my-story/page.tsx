@@ -1,5 +1,9 @@
 import type { Metadata } from "next";
 import MyStoryPageClient from "./MyStoryPageClient";
+import { getUploadedPhotos } from "@/lib/gallery";
+
+// Picks up photos added from the dashboard (also refreshed on demand after uploads)
+export const revalidate = 300;
 
 export const metadata: Metadata = {
   title: "My Story",
@@ -14,6 +18,7 @@ export const metadata: Metadata = {
   },
 };
 
-export default function MyStoryPage() {
-  return <MyStoryPageClient />;
+export default async function MyStoryPage() {
+  const uploaded = await getUploadedPhotos();
+  return <MyStoryPageClient uploadedPhotos={uploaded} />;
 }

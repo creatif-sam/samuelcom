@@ -2,13 +2,16 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { X, ChevronLeft, ChevronRight } from "lucide-react";
 import styles from "./my-story.module.css";
-import { galleryPhotos } from "./_gallery-data";
+import { galleryPhotos as builtIn, type GalleryPhoto } from "./_gallery-data";
 
 const INITIAL_COUNT = 12;
 
-export function Gallery() {
+/** `uploaded`: photos added from the dashboard, shown before the built-in set. */
+export function Gallery({ uploaded = [] }: { uploaded?: GalleryPhoto[] }) {
+  const galleryPhotos = [...uploaded, ...builtIn];
   const [expanded, setExpanded] = useState(false);
   const [active, setActive] = useState<number | null>(null);
   const tileRefs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -80,6 +83,9 @@ export function Gallery() {
           <p className={styles.mspGallerySub}>
             Gatherings, classrooms, and pulpits: snapshots of a life given to knowledge
             sharing, service, and community.
+          </p>
+          <p className={styles.mspGalleryLink}>
+            <Link href="/gallery">Download photos for your event &rarr;</Link>
           </p>
         </header>
 

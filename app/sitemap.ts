@@ -7,6 +7,7 @@ const staticRoutes = [
   "",
   "/leadership",
   "/my-story",
+  "/gallery",
   "/contact",
   "/links",
   "/blog",
