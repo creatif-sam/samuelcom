@@ -64,7 +64,7 @@ export default function MyStoryPageClient({ uploadedPhotos = [] }: { uploadedPho
             <div className={styles.mspHeroRule} />
             <p className={styles.mspHeroSub}>
               A pragmatic thinker and the second of three brothers, Samuel first led at ten.
-              Today he is a scholar, a Junior Program Officer, an elder, and a mentor.
+              Today he is a scholar, a Program Officer, an elder, and a mentor.
             </p>
             {/* Changed from <div> to <a> for correct semantics */}
             <a

@@ -461,7 +461,7 @@ export default function LeadershipPageClient() {
             Samuel<br /><span>Kobina</span><br />Gyasi
           </h1>
           <p className="hero-role">
-            Junior Program Officer · School of Collective Intelligence · UM6P · Researcher · Innovator
+            Program Officer · School of Collective Intelligence · UM6P · Researcher · Innovator
           </p>
           <div className="hero-stats">
             <div className="stat-item">
@@ -601,7 +601,7 @@ export default function LeadershipPageClient() {
             <div className="exp-card">
               <div className="exp-period">September 2025 –<br />Present</div>
               <div className="exp-content">
-                <div className="exp-role">Junior Program Officer</div>
+                <div className="exp-role">Program Officer</div>
                 <div className="exp-org">School of Collective Intelligence, University Mohammed VI Polytechnic · Rabat, Morocco</div>
                 <ul className="exp-bullets">
                   <li>Design and coordinate programs fostering collective intelligence approaches within the School of Collective Intelligence.</li>

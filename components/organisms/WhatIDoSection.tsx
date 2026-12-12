@@ -7,8 +7,8 @@ const cards = [
   {
     num: "01",
     img: "/jpo.webp",
-    alt: "Junior Program Officer",
-    title: "Junior Program Officer",
+    alt: "Program Officer",
+    title: "Program Officer",
     org: "School of Collective Intelligence · UM6P, Morocco",
     body: "I design and coordinate programs on collective intelligence, and I guide students through career development, seminars, and projects with other institutions.",
   },
