@@ -96,7 +96,7 @@ const jsonLd = {
   name: "Samuel Kobina Gyasi",
   alternateName: ["Samuel Gyasi", "Samuel K. Gyasi"],
   url: siteUrl,
-  image: `${siteUrl}/photo-hero.png`,
+  image: `${siteUrl}/gallery/um6p-vision-2030.webp`,
   jobTitle: "Leader & Group Intelligence Facilitator",
   description:
     "Samuel Kobina Gyasi is a leader and group intelligence facilitator. He coordinates programs and events in collective intelligence, leadership and technology, and works with organisations and communities across Africa.",
