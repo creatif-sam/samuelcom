@@ -223,7 +223,7 @@ const blogCss = `
 .ib-read-link { font-family: var(--font-body); font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: var(--accent); margin-top: 4px; }
 
 /* Card label & meta */
-.ib-card-label { font-family: var(--font-body); font-size: 9px; letter-spacing: .3em; text-transform: uppercase; color: var(--accent); }
+.ib-card-label { font-family: var(--font-body); font-size: 9px; letter-spacing: .3em; text-transform: uppercase; color: var(--secondary-text); }
 .ib-card-meta { font-family: var(--font-body); font-size: 9px; letter-spacing: .15em; text-transform: uppercase; color: var(--mid); display: flex; gap: 10px; flex-wrap: wrap; }
 
 /* Grid cards */

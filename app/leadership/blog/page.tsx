@@ -210,7 +210,7 @@ const blogCss = `
 .lb-read-link { font-family: var(--font-body); font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); margin-top: 4px; }
 
 /* Labels & meta */
-.lb-card-label { font-family: var(--font-body); font-size: 9px; letter-spacing: .3em; text-transform: uppercase; color: var(--gold); }
+.lb-card-label { font-family: var(--font-body); font-size: 9px; letter-spacing: .3em; text-transform: uppercase; color: var(--secondary-text); }
 .lb-card-meta { font-family: var(--font-body); font-size: 9px; letter-spacing: .15em; text-transform: uppercase; color: var(--gray); display: flex; gap: 10px; flex-wrap: wrap; }
 
 /* Grid cards */

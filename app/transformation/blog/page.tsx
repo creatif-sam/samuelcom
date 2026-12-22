@@ -210,7 +210,7 @@ const blogCss = `
 .tb-read-link { font-family: var(--font-body); font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: var(--ember); margin-top: 4px; }
 
 /* Labels & meta */
-.tb-card-label { font-family: var(--font-body); font-size: 9px; letter-spacing: .3em; text-transform: uppercase; color: var(--ember); }
+.tb-card-label { font-family: var(--font-body); font-size: 9px; letter-spacing: .3em; text-transform: uppercase; color: var(--secondary-text); }
 .tb-card-meta { font-family: var(--font-body); font-size: 9px; letter-spacing: .15em; text-transform: uppercase; color: var(--mist); display: flex; gap: 10px; flex-wrap: wrap; }
 
 /* Grid cards */
