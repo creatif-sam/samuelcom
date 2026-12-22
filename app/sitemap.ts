@@ -12,6 +12,7 @@ const staticRoutes = [
   "/leadership",
   "/my-story",
   "/gallery",
+  "/events",
   "/contact",
   "/links",
   "/blog",
@@ -39,7 +40,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: new Date(post.created_at),
     }));
 
-    return [...staticEntries, ...postEntries];
+    // Published events, each with its own page
+    const { data: events } = await supabase.from("events").select("slug, starts_at").eq("published", true);
+    const eventEntries: MetadataRoute.Sitemap = (events ?? []).map((e) => ({
+      url: `${siteUrl}/events/${e.slug}`,
+      lastModified: new Date(e.starts_at),
+    }));
+
+    return [...staticEntries, ...postEntries, ...eventEntries];
   } catch {
     return staticEntries;
   }

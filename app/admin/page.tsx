@@ -7,7 +7,7 @@ import { createClient } from "@/lib/supabase/client";
 import { toast } from "sonner";
 import {
   LayoutDashboard, BarChart3, FileText, Users, MessageSquare,
-  Mail, Star, Images,
+  Mail, Star, Images, CalendarDays,
 } from "lucide-react";
 
 // Import types
@@ -26,11 +26,13 @@ import { TplModal } from "./components/MailModals";
 import { TestimonialsTab, TestimonialModal } from "./components/TestimonialsComponents";
 import { AdminTopbar } from "./components/AdminTopbar";
 import { GalleryTab } from "./components/GalleryTab";
+import { EventsTab } from "./components/EventsTab";
 
 const NAV: { id: Tab; label: string; Icon: React.ComponentType<{ size?: number }> }[] = [
   { id: "overview",     label: "Overview",      Icon: LayoutDashboard },
   { id: "analytics",    label: "Analytics",     Icon: BarChart3       },
   { id: "posts",        label: "Blog Posts",    Icon: FileText        },
+  { id: "events",       label: "Events",        Icon: CalendarDays    },
   { id: "subscribers",  label: "Subscribers",   Icon: Users           },
   { id: "messages",     label: "Messages",      Icon: MessageSquare   },
   { id: "mail",         label: "Mail",          Icon: Mail            },
@@ -258,6 +260,7 @@ export default function AdminPage() {
               />
             )}
             {tab === "gallery"      && <GalleryTab db={db} userEmail={userEmail} ask={ask} />}
+            {tab === "events"       && <EventsTab db={db} userEmail={userEmail} ask={ask} />}
             {tab === "testimonials" && (
               <TestimonialsTab
                 testimonials={testimonials}
