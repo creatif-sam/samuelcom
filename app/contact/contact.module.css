@@ -220,8 +220,8 @@
   padding: 16px 24px;
   border: none;
   border-radius: 999px;
-  background: #3547d1;
-  color: #ffffff;
+  background: var(--secondary);
+  color: var(--on-secondary);
   font-family: var(--font-body);
   font-size: 15px;
   font-weight: 700;
@@ -230,7 +230,7 @@
   box-shadow: 0 10px 24px rgba(53, 71, 209, 0.28);
   transition: background 0.25s, transform 0.25s, box-shadow 0.25s;
 }
-.submit:hover:not(:disabled) { background: #2a3aa8; transform: translateY(-2px); }
+.submit:hover:not(:disabled) { background: var(--secondary-hover); transform: translateY(-2px); }
 .submit:disabled { opacity: 0.7; cursor: wait; }
 .submit:focus-visible { outline: 3px solid #546cfa; outline-offset: 3px; }
 

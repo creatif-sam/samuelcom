@@ -105,7 +105,7 @@ body.on-ldp .cursor-ring {
 }
 .ldp .stat-num {
   font-family: var(--font-heading); font-size: 52px;
-  color: var(--gold); line-height: 1; letter-spacing: -.01em; font-weight: 700;}
+  color: var(--secondary-text); line-height: 1; letter-spacing: -.01em; font-weight: 700;}
 .ldp .stat-label {
   font-family: var(--font-body); font-size: 11px;
   letter-spacing: .25em; text-transform: uppercase; color: var(--gray); margin-top: 4px;
@@ -150,9 +150,10 @@ body.on-ldp .cursor-ring {
 .ldp .timeline-dot {
   position: absolute; left: -44px; top: 28px;
   width: 8px; height: 8px; border-radius: 50%;
-  border: 1px solid var(--gold); background: var(--bg); transition: background .3s;
+  /* Solid gold with a soft halo: a thin gold outline alone disappears on the light theme */
+  background: var(--secondary); box-shadow: 0 0 0 3px rgba(242,183,5,.18); transition: box-shadow .3s;
 }
-.ldp .timeline-item:hover .timeline-dot { background: var(--gold); }
+.ldp .timeline-item:hover .timeline-dot { box-shadow: 0 0 0 6px rgba(242,183,5,.28); }
 .ldp .timeline-card {
   background: var(--card-bg); border: 1px solid var(--line);
   padding: 32px 36px; transition: border-color .3s, transform .3s; cursor: none;
@@ -375,7 +376,7 @@ body.on-ldp .cursor-ring {
 }
 
 /* Gold gradient text */
-.ldp .hero-label, .ldp .ldp-hero-name span, .ldp .stat-num, .ldp .tl-period, .ldp .tl-badge, .ldp .exp-period, .ldp .edu-school, .ldp .award-icon, .ldp .skill-group-title, .ldp .cert-issuer, .ldp .cert-status.done, .ldp .ref-role, .ldp .bs-title span {
+.ldp .hero-label, .ldp .ldp-hero-name span, .ldp .tl-period, .ldp .tl-badge, .ldp .exp-period, .ldp .edu-school, .ldp .award-icon, .ldp .skill-group-title, .ldp .cert-issuer, .ldp .cert-status.done, .ldp .ref-role, .ldp .bs-title span {
   background: var(--gold-gradient) !important;
   -webkit-background-clip: text !important;
   -webkit-text-fill-color: transparent !important;

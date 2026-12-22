@@ -147,7 +147,7 @@
   font-family: var(--font-heading);
   font-size: clamp(28px, 3.5vw, 44px);
   font-weight: 900;
-  color: #546cfa;
+  color: #f2b705; /* the intro band is always navy */
   line-height: 1;
   margin-bottom: 4px;
 }
@@ -552,8 +552,8 @@
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  background: #3547d1;
-  color: #ffffff;
+  background: #f2b705;
+  color: #0b1230;
   padding: 16px 36px;
   border-radius: 50px;
   font-family: var(--font-body);
@@ -563,7 +563,7 @@
   transition: background 0.25s, transform 0.2s;
 }
 .mspCtaBtnPrimary:hover {
-  background: #2a3aa8;
+  background: #ffc72c;
   transform: translateY(-2px);
 }
 .mspCtaBtnGhost {
