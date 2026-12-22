@@ -6,7 +6,7 @@ import { useEffect, useRef } from "react";
 const cards = [
   {
     num: "01",
-    img: "/jpo.webp",
+    img: "/program-officer.webp",
     alt: "Program Officer",
     title: "Program Officer",
     org: "School of Collective Intelligence · UM6P, Morocco",

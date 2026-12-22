@@ -1729,8 +1729,8 @@ body {
 }
 .widc-card.widc-visible { opacity: 1; transform: translateY(0); }
 .widc-card:hover {
-  box-shadow: 0 20px 60px rgba(84,108,250,0.12);
-  border-color: rgba(84,108,250,0.25);
+  box-shadow: 0 20px 60px rgba(242,183,5,0.12);
+  border-color: rgba(242,183,5,0.45);
 }
 
 .widc-photo-wrap {
@@ -1757,10 +1757,23 @@ body {
   font-size: 10px;
   letter-spacing: 0.22em;
   font-weight: 700;
-  color: var(--secondary);
+  color: var(--on-secondary);
+  background: var(--secondary);
+  padding: 5px 10px 5px 12px;
+  border-radius: 999px;
 }
 
 .widc-content { padding: 28px 28px 32px; }
+.widc-content::before {
+  content: "";
+  display: block;
+  width: 32px;
+  height: 2px;
+  margin-bottom: 18px;
+  background: var(--secondary);
+  transition: width 0.35s ease;
+}
+.widc-card:hover .widc-content::before { width: 64px; }
 
 .widc-org {
   font-family: var(--font-body);

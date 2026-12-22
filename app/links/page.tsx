@@ -42,7 +42,7 @@ export default function LinksPage() {
           <p className={styles.tagline}>
             Leader · Group Intelligence Facilitator
             <br />
-            Program Officer (JPO)
+            Program Officer
           </p>
           <p className={styles.meta}>Ghana · Morocco · English &amp; Français</p>
         </header>

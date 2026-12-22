@@ -64,7 +64,7 @@ export default async function LinksOpengraphImage() {
           }}
         >
           <div>Group Intelligence Facilitator</div>
-          <div>Program Officer (JPO)</div>
+          <div>Program Officer</div>
         </div>
         <div style={{ fontSize: 24, marginTop: 10, letterSpacing: 1, color: "#9aa8ff" }}>
           Ghana · Morocco · English &amp; Français
