@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ChevronLeft, ChevronRight, Download, X } from "lucide-react";
 import { CATEGORY_LABELS, downloadName, type GalleryCategory, type Photo } from "@/lib/gallery-shared";
+import { BrandColours } from "./BrandColours";
 import styles from "./gallery.module.css";
 
 type Filter = "all" | GalleryCategory;
@@ -15,11 +16,11 @@ function downloadHref(photo: Photo, index: number) {
   return `/api/gallery/download?${q.toString()}`;
 }
 
-function DownloadLink({ photo, index, label = "Download" }: { photo: Photo; index: number; label?: string }) {
+function DownloadLink({ photo, index, label = "Download", solid = false }: { photo: Photo; index: number; label?: string; solid?: boolean }) {
   const png = /\.png($|\?)/i.test(photo.src);
   return (
     <a
-      className={styles.download}
+      className={`${styles.download}${solid ? ` ${styles.downloadSolid}` : ""}`}
       href={downloadHref(photo, index)}
       download
       aria-label={`Download ${photo.caption ?? photo.alt} as ${png ? "PNG" : "JPG"}`}
@@ -142,6 +143,8 @@ export function GalleryClient({ photos }: { photos: Photo[] }) {
         ))}
       </div>
 
+      <BrandColours />
+
       {current && active !== null && (
         <div
           className={styles.lightbox}
@@ -186,7 +189,7 @@ export function GalleryClient({ photos }: { photos: Photo[] }) {
                 {current.p.caption ?? current.p.alt}
                 <span className={styles.lbCount}> · {active + 1} / {total}</span>
               </span>
-              <DownloadLink photo={current.p} index={current.i} />
+              <DownloadLink photo={current.p} index={current.i} solid />
             </figcaption>
           </figure>
         </div>
