@@ -10,7 +10,7 @@ const cards = [
     alt: "Program Officer",
     title: "Program Officer",
     org: "School of Collective Intelligence · UM6P, Morocco",
-    body: "I design and coordinate programs on collective intelligence, and I guide students through career development, seminars, and projects with other institutions.",
+    body: "I coordinate logistics, counsel students on their careers and internship choices, support the communication lead in coordinating communication, and plan and organise events.",
   },
   {
     num: "02",

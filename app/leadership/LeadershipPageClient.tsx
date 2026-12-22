@@ -605,9 +605,10 @@ export default function LeadershipPageClient() {
                 <div className="exp-role">Program Officer</div>
                 <div className="exp-org">School of Collective Intelligence, University Mohammed VI Polytechnic · Rabat, Morocco</div>
                 <ul className="exp-bullets">
-                  <li>Design and coordinate programs fostering collective intelligence approaches within the School of Collective Intelligence.</li>
-                  <li>Support research initiatives, stakeholder engagement, and capacity-building activities for students and faculty.</li>
-                  <li>Collaborate with academic and administrative teams to advance the school&apos;s mission of transformative education.</li>
+                  <li>Coordinate logistics for the school.</li>
+                  <li>Counsel students on their careers and internship choices.</li>
+                  <li>Support the communication lead in coordinating communication.</li>
+                  <li>Plan and organise events.</li>
                 </ul>
               </div>
             </div>
