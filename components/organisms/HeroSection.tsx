@@ -103,8 +103,8 @@ export function HeroSection() {
             Samuel <em>Kobina</em> Gyasi
           </h1>
           <p className="hs-desc">
-            I coordinate programs and events in collective intelligence, leadership and technology, and I
-            work with organisations and communities across Africa.
+            I&apos;m Samuel, a leader and collective intelligence facilitator helping people and teams
+            think together and act. Turning abstract ideas into concrete results.
           </p>
           <div className="phx-btns hs-btns">
             <Link href="/my-story" className="phx-btn-primary">

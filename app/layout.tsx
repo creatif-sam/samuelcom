@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     template: "%s | Samuel Kobina Gyasi",
   },
   description:
-    "Leader & Group Intelligence Facilitator. I coordinate programs and events in collective intelligence, leadership and technology, and I work with organisations and communities across Africa.",
+    "I'm Samuel, a leader and collective intelligence facilitator helping people and teams think together and act. Turning abstract ideas into concrete results.",
   keywords: [
     "Samuel Gyasi",
     "Samuel Kobina Gyasi",
@@ -59,7 +59,7 @@ export const metadata: Metadata = {
     siteName: "Samuel Kobina Gyasi",
     title: "Samuel Kobina Gyasi | Leadership · Digital Technologies · Transformation",
     description:
-      "Leader & Group Intelligence Facilitator. I coordinate programs and events in collective intelligence, leadership and technology, and I work with organisations and communities across Africa.",
+      "I'm Samuel, a leader and collective intelligence facilitator helping people and teams think together and act. Turning abstract ideas into concrete results.",
     firstName: "Samuel",
     lastName: "Gyasi",
   },
@@ -67,7 +67,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Samuel Kobina Gyasi",
     description:
-      "Leader & Group Intelligence Facilitator. I coordinate programs and events in collective intelligence, leadership and technology, and I work with organisations and communities across Africa.",
+      "I'm Samuel, a leader and collective intelligence facilitator helping people and teams think together and act. Turning abstract ideas into concrete results.",
   },
   icons: {
     icon: [
@@ -99,7 +99,7 @@ const jsonLd = {
   image: `${siteUrl}/gallery/um6p-vision-2030.webp`,
   jobTitle: "Leader & Group Intelligence Facilitator",
   description:
-    "Samuel Kobina Gyasi is a leader and group intelligence facilitator. He coordinates programs and events in collective intelligence, leadership and technology, and works with organisations and communities across Africa.",
+    "Samuel Kobina Gyasi is a leader and collective intelligence facilitator who helps people and teams think together and act, turning abstract ideas into concrete results.",
   nationality: { "@type": "Country", name: "Ghana" },
   sameAs: [
     "https://www.linkedin.com/in/samuel-k-gyasi/",
