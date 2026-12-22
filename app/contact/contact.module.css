@@ -12,7 +12,7 @@
   padding: 170px 8% 110px;
   background:
     radial-gradient(circle at 85% 20%, rgba(84, 108, 250, 0.35), transparent 45%),
-    radial-gradient(circle at 10% 90%, rgba(124, 143, 252, 0.18), transparent 40%),
+    radial-gradient(circle at 10% 90%, rgba(242, 183, 5, 0.14), transparent 40%),
     #0b1230;
   color: #f5f3ef;
 }
@@ -90,7 +90,7 @@
   font-weight: 700;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--accent-text);
+  color: var(--secondary-text);
   margin-bottom: 12px;
 }
 .info .cardText { font-size: 15px; margin-bottom: 16px; }
@@ -125,7 +125,7 @@
   margin-bottom: 18px;
   transition: color 0.2s;
 }
-.email:hover { color: var(--accent-text); }
+.email:hover { color: var(--secondary-text); }
 .socials { display: flex; flex-wrap: wrap; gap: 10px; }
 .social {
   display: flex;
@@ -138,7 +138,7 @@
   color: var(--accent-text);
   transition: background 0.25s, color 0.25s, transform 0.25s;
 }
-.social:hover { background: #3547d1; color: #ffffff; transform: translateY(-3px); }
+.social:hover { background: var(--secondary); color: var(--on-secondary); transform: translateY(-3px); }
 .social:focus-visible { outline: 3px solid #546cfa; outline-offset: 3px; }
 
 /* -- FORM -- */
@@ -227,7 +227,7 @@
   font-weight: 700;
   letter-spacing: 0.02em;
   cursor: pointer;
-  box-shadow: 0 10px 24px rgba(53, 71, 209, 0.28);
+  box-shadow: 0 10px 24px rgba(242, 183, 5, 0.28);
   transition: background 0.25s, transform 0.25s, box-shadow 0.25s;
 }
 .submit:hover:not(:disabled) { background: var(--secondary-hover); transform: translateY(-2px); }
@@ -244,9 +244,9 @@
   height: 64px;
   margin-bottom: 20px;
   border-radius: 50%;
-  background: #3547d1;
-  color: #ffffff;
-  box-shadow: 0 10px 24px rgba(53, 71, 209, 0.3);
+  background: var(--secondary);
+  color: var(--on-secondary);
+  box-shadow: 0 10px 24px rgba(242, 183, 5, 0.3);
 }
 .sent h2 {
   font-family: var(--font-heading);
