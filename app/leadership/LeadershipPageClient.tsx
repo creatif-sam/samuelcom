@@ -129,7 +129,7 @@ body.on-ldp .cursor-ring {
   color: transparent; -webkit-text-stroke: 1px rgba(84,108,250,.2); line-height: 1; letter-spacing: -.01em; font-weight: 700;}
 .ldp .section-tag {
   font-family: var(--font-body); font-size: 11px;
-  letter-spacing: .3em; text-transform: uppercase; color: var(--gold);
+  letter-spacing: .3em; text-transform: uppercase; color: var(--secondary-text);
 }
 .ldp .section-title {
   font-family: var(--font-heading); font-size: clamp(32px,4vw,52px); color: var(--white); line-height: 1; letter-spacing: -.01em; font-weight: 700;}
@@ -337,9 +337,9 @@ body.on-ldp .cursor-ring {
 .ldp .bs-eyebrow {
   font-family: var(--font-body); font-size: 11px;
   letter-spacing: .35em; text-transform: uppercase;
-  color: var(--gold); display: flex; align-items: center; gap: 16px;
+  color: var(--secondary-text); display: flex; align-items: center; gap: 16px;
 }
-.ldp .bs-eyebrow::before, .ldp .bs-eyebrow::after { content: ''; width: 36px; height: 1px; background: var(--gold); }
+.ldp .bs-eyebrow::before, .ldp .bs-eyebrow::after { content: ''; width: 36px; height: 1px; background: var(--secondary); }
 .ldp .bs-title {
   font-family: var(--font-heading);
   font-size: clamp(30px,4vw,56px); color: var(--white); line-height: 1; letter-spacing: -.01em; font-weight: 700;}
@@ -375,7 +375,7 @@ body.on-ldp .cursor-ring {
 }
 
 /* Gold gradient text */
-.ldp .hero-label, .ldp .ldp-hero-name span, .ldp .stat-num, .ldp .section-tag, .ldp .tl-period, .ldp .tl-badge, .ldp .exp-period, .ldp .edu-school, .ldp .award-icon, .ldp .skill-group-title, .ldp .cert-issuer, .ldp .cert-status.done, .ldp .ref-role, .ldp .bs-eyebrow, .ldp .bs-title span {
+.ldp .hero-label, .ldp .ldp-hero-name span, .ldp .stat-num, .ldp .tl-period, .ldp .tl-badge, .ldp .exp-period, .ldp .edu-school, .ldp .award-icon, .ldp .skill-group-title, .ldp .cert-issuer, .ldp .cert-status.done, .ldp .ref-role, .ldp .bs-title span {
   background: var(--gold-gradient) !important;
   -webkit-background-clip: text !important;
   -webkit-text-fill-color: transparent !important;

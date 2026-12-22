@@ -32,7 +32,7 @@ export default function PrivacyPolicyPage() {
         .pp-eyebrow {
           font-family: var(--font-body);
           font-size: 9px; letter-spacing: .4em;
-          text-transform: uppercase; color: #546cfa;
+          text-transform: uppercase; color: #f2b705;
           margin-bottom: 20px;
         }
         .pp-title {

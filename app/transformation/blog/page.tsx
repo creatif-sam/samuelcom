@@ -172,7 +172,7 @@ const blogCss = `
 .tb-eyebrow {
   font-family: var(--font-body);
   font-size: 9px; letter-spacing: .4em; text-transform: uppercase;
-  color: var(--ember); margin-bottom: 18px;
+  color: var(--secondary-text); margin-bottom: 18px;
 }
 .tb-title {
   font-family: var(--font-heading);

@@ -176,7 +176,7 @@ const blogCss = `
 .ib-eyebrow {
   font-family: var(--font-body);
   font-size: 9px; letter-spacing: .4em; text-transform: uppercase;
-  color: var(--accent); margin-bottom: 18px;
+  color: var(--secondary-text); margin-bottom: 18px;
 }
 .ib-title {
   font-family: var(--font-heading);

@@ -21,6 +21,8 @@
   --accent-strong-hover: #2a3aa8;
   --accent-text: #7c8ffc;          /* small blue text: lighter on navy, deepened on light backgrounds */
   --amber: #f2a93b;
+  --secondary: #f2b705;            /* gold highlight: lines, bars, dots */
+  --secondary-text: #f2b705;       /* gold text; deepened on light backgrounds */
   --nav-bg: rgba(11, 18, 48, 0.96);
   /* Semantic surfaces and text: every themed page reads these */
   --surface: #0b1230;
@@ -54,6 +56,7 @@
   --rule-strong: rgba(11, 18, 48, 0.4);
   --placeholder: rgba(11, 18, 48, 0.62);
   --display-accent: #546cfa;
+  --secondary-text: #866400;       /* #F2B705 is too pale for text on light; this passes 4.5:1 */
   --danger: #b3261e;
 }
 .light body {
@@ -895,10 +898,7 @@ body {
   font-size: 9px;
   letter-spacing: 0.35em;
   text-transform: uppercase;
-  background: linear-gradient(90deg, #7c8ffc, #3547d1);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  color: var(--secondary-text);
   margin-bottom: 50px;
   display: flex;
   align-items: center;
@@ -908,12 +908,12 @@ body {
 .section-label::before {
   content: '';
   width: 40px; height: 1px;
-  background: linear-gradient(90deg, #7c8ffc, #3547d1);
+  background: var(--secondary);
   flex-shrink: 0;
 }
 
-.section-label--dark { color: var(--ink); }
-.section-label--dark::before { background: var(--ink); }
+.section-label--dark { color: var(--secondary-text); }
+.section-label--dark::before { background: var(--secondary); }
 
 /* ── ABOUT ── */
 .about-section {
@@ -1251,7 +1251,7 @@ body {
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #b9c3ff;
+  color: var(--secondary); /* always on a dark photo */
 }
 .hs-name {
   margin: 0;
@@ -1316,7 +1316,7 @@ body {
   position: absolute;
   inset: 0 auto 0 0;
   width: 0;
-  background: #fff;
+  background: var(--secondary);
   animation-name: hs-fill;
   animation-timing-function: linear;
   animation-fill-mode: forwards;
@@ -1689,12 +1689,8 @@ body {
   font-size: 10px;
   letter-spacing: 0.3em;
   text-transform: uppercase;
-  color: var(--accent-text);
+  color: var(--secondary-text);
   margin-bottom: 16px;
-  background: var(--gold-gradient);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
 }
 
 .widc-title {
@@ -3814,7 +3810,7 @@ a.adm-btn { text-decoration: none; }
   font-size: 10px;
   letter-spacing: 0.3em;
   text-transform: uppercase;
-  color: var(--accent-text);
+  color: var(--secondary-text);
   margin-bottom: 18px;
   display: flex;
   align-items: center;
@@ -3826,8 +3822,8 @@ a.adm-btn { text-decoration: none; }
 .values-eyebrow::after {
   content: '';
   width: 40px; height: 1px;
-  background: var(--gold);
-  opacity: 0.4;
+  background: var(--secondary);
+  opacity: 0.8;
 }
 
 .values-title {
