@@ -94,8 +94,8 @@ export function BrandColours() {
         </ul>
 
         <p className={styles.brandNote}>
-          Designing a flyer or programme for an event with Samuel? Use these colours with the photos above. Click
-          a code to copy it.
+          Designing a flyer or programme for an event with Samuel? If you need colours, you are welcome to use
+          these. Click a code to copy it. If not, your own brand or host colours are perfectly fine.
         </p>
         <p className={styles.brandTagline}>Refined by Purpose. Working to Transform.</p>
         <p className={styles.srOnly} aria-live="polite">{copied ? `${copied} copied` : ""}</p>

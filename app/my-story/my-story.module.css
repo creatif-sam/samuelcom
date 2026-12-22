@@ -54,7 +54,7 @@
   font-size: 10px;
   letter-spacing: 0.3em;
   text-transform: uppercase;
-  color: #546cfa;
+  color: #f2b705; /* always on the dark hero photo */
   margin-bottom: 20px;
   display: flex;
   align-items: center;
@@ -65,7 +65,7 @@
   display: block;
   width: 28px;
   height: 1.5px;
-  background: #546cfa;
+  background: #f2b705;
 }
 .mspHeroHeadline {
   font-family: var(--font-heading);
@@ -81,7 +81,7 @@
 .mspHeroRule {
   width: 56px;
   height: 2px;
-  background: #546cfa;
+  background: #f2b705;
   margin-bottom: 24px;
 }
 .mspHeroSub {
@@ -230,8 +230,8 @@
 .mspChQuote {
   margin-top: 28px;
   padding: 20px 24px;
-  border-left: 3px solid #546cfa;
-  background: rgba(84,108,250, 0.06);
+  border-left: 3px solid #f2b705;
+  background: rgba(242, 183, 5, 0.09);
   font-family: var(--font-heading);
   font-size: 15px;
   font-style: italic;
@@ -266,8 +266,8 @@
 .mspChCornerTl {
   top: -12px;
   left: -12px;
-  border-top: 3px solid #546cfa;
-  border-left: 3px solid #546cfa;
+  border-top: 3px solid #f2b705;
+  border-left: 3px solid #f2b705;
   border-radius: 4px 0 0 0;
 }
 .mspChCornerBr {
@@ -492,7 +492,7 @@
   transition: background 0.3s ease;
 }
 .mspLightboxClose:hover,
-.mspLightboxNav:hover { background: #546cfa; }
+.mspLightboxNav:hover { background: #f2b705; color: #0b1230; }
 .mspLightboxClose { top: 20px; right: 20px; width: 44px; height: 44px; font-size: 18px; }
 .mspLightboxNav { top: 50%; width: 52px; height: 52px; margin-top: -26px; font-size: 32px; line-height: 1; }
 .mspLightboxPrev { left: 20px; }
@@ -614,7 +614,7 @@
   pointer-events: auto;
 }
 .backToTop:hover {
-  background: #546cfa;
+  background: #f2b705;
   color: #0a0a0a;
   transform: translateY(-3px);
 }
