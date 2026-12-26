@@ -164,11 +164,8 @@ export default function AdminPage() {
       {/* Sidebar */}
       <aside className={`adm-sidebar${navOpen ? " adm-sidebar--open" : ""}`}>
         <div className="adm-logo">
-          <Image src="/logo-mark.png" alt="Samuel Kobina Gyasi logo" width={256} height={241} priority />
-          <div className="adm-logo-text">
-            <span className="adm-logo-name">Samuel K. Gyasi</span>
-            <span className="adm-logo-sub">Admin Dashboard</span>
-          </div>
+          <Image src="/logo-name.png" alt="Samuel Kobina Gyasi" width={1200} height={331} sizes="200px" priority />
+          <span className="adm-logo-sub">Admin Dashboard</span>
         </div>
         <nav className="adm-nav">
           {NAV.map(({ id, label, Icon }) => {
