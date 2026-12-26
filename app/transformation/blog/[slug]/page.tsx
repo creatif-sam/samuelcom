@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Image from "next/image";
 import { cache } from "react";
 import { notFound } from "next/navigation";
 import { createAnonClient } from "@/lib/supabase/anon";
 import { SiteFooter } from "@/components/organisms/SiteFooter";
 import { Navbar } from "@/components/organisms/Navbar";
+import { PostCover } from "@/components/molecules/PostCover";
 
 export const revalidate = 300;
 
@@ -78,16 +78,7 @@ export default async function TransformationPostPage(
         </nav>
 
         {post.cover_image_url && (
-          <div className="tb-cover">
-            <Image
-              src={post.cover_image_url}
-              alt={post.title}
-              fill
-              sizes="100vw"
-              style={{ objectFit: "cover" }}
-              priority
-            />
-          </div>
+          <PostCover src={post.cover_image_url} alt={post.title} />
         )}
 
         <article className="tb-article">
@@ -181,7 +172,6 @@ const postCss = `
 .tb-bc a { color: var(--mist); text-decoration: none; transition: color .2s; }
 .tb-bc a:hover { color: var(--ember); }
 .tb-bc span:last-child { color: var(--ink-muted); max-width: 300px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.tb-cover { position: relative; width: 100%; height: 480px; max-height: 480px; overflow: hidden; }
 .tb-article { max-width: 760px; margin: 0 auto; padding: 56px 32px 80px; }
 .tb-art-head { margin-bottom: 40px; }
 .tb-art-label { font-family: var(--font-body); font-size: 9px; letter-spacing: .35em; text-transform: uppercase; color: var(--ember); margin-bottom: 16px; }

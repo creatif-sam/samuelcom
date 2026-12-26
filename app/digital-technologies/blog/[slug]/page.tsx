@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Image from "next/image";
 import { cache } from "react";
 import { notFound } from "next/navigation";
 import { createAnonClient } from "@/lib/supabase/anon";
 import { SiteFooter } from "@/components/organisms/SiteFooter";
 import { Navbar } from "@/components/organisms/Navbar";
+import { PostCover } from "@/components/molecules/PostCover";
 
 export const revalidate = 300;
 
@@ -80,16 +80,7 @@ export default async function DigitalTechnologiesPostPage(
 
         {/* Cover image */}
         {post.cover_image_url && (
-          <div className="ib-cover">
-            <Image
-              src={post.cover_image_url}
-              alt={post.title}
-              fill
-              sizes="100vw"
-              style={{ objectFit: "cover" }}
-              priority
-            />
-          </div>
+          <PostCover src={post.cover_image_url} alt={post.title} />
         )}
 
         <article className="ib-article">
@@ -194,7 +185,6 @@ const postCss = `
 .ib-bc span:last-child { color: var(--ink); max-width: 300px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 /* Cover image */
-.ib-cover { position: relative; width: 100%; height: 480px; max-height: 480px; overflow: hidden; }
 
 /* Article container */
 .ib-article { max-width: 760px; margin: 0 auto; padding: 56px 32px 80px; }

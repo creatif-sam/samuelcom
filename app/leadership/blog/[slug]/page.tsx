@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Image from "next/image";
 import { cache } from "react";
 import { notFound } from "next/navigation";
 import { createAnonClient } from "@/lib/supabase/anon";
 import { SiteFooter } from "@/components/organisms/SiteFooter";
 import { Navbar } from "@/components/organisms/Navbar";
+import { PostCover } from "@/components/molecules/PostCover";
 
 export const revalidate = 300;
 
@@ -78,16 +78,7 @@ export default async function LeadershipPostPage(
         </nav>
 
         {post.cover_image_url && (
-          <div className="lb-cover">
-            <Image
-              src={post.cover_image_url}
-              alt={post.title}
-              fill
-              sizes="100vw"
-              style={{ objectFit: "cover" }}
-              priority
-            />
-          </div>
+          <PostCover src={post.cover_image_url} alt={post.title} />
         )}
 
         <article className="lb-article">
@@ -181,7 +172,6 @@ const postCss = `
 .lb-bc a { color: var(--gray); text-decoration: none; transition: color .2s; }
 .lb-bc a:hover { color: var(--gold); }
 .lb-bc span:last-child { color: var(--ink-muted); max-width: 300px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.lb-cover { position: relative; width: 100%; height: 480px; max-height: 480px; overflow: hidden; }
 .lb-article { max-width: 760px; margin: 0 auto; padding: 56px 32px 80px; }
 .lb-art-head { margin-bottom: 40px; }
 .lb-art-label { font-family: var(--font-body); font-size: 9px; letter-spacing: .35em; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; }

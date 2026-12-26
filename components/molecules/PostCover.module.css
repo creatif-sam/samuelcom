@@ -1,0 +1,27 @@
+.cover {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: var(--surface-raised, #111a3d);
+}
+
+/* Blurred fill behind the photo, visible only where the photo is narrower than the band */
+.backdrop {
+  object-fit: cover;
+  filter: blur(36px) saturate(1.1);
+  transform: scale(1.15);
+  opacity: 0.55;
+}
+
+.photo {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: min(75vh, 760px);
+  object-fit: contain;
+}
+
+@media (max-width: 600px) {
+  .photo { max-height: 70vh; }
+}
