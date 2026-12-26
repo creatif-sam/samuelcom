@@ -410,7 +410,7 @@ export function PostModal({ post, posts, onClose, onSave, db }: {
           </div>
           <ImageUploadField label={<>Cover Image <span style={{fontSize:"11px",opacity:.5}}>(hero banner at top of post)</span></>} value={form.cover_image_url} onChange={(v) => setF("cover_image_url", v)} placeholder="https://… (full-width header image)" />
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "16px" }}>
-            <ImageUploadField label={<>Mid-Article Image <span style={{fontSize:"11px",opacity:.5}}>(shown mid-content)</span></>} value={form.mid_image_url} onChange={(v) => setF("mid_image_url", v)} />
+            <ImageUploadField label={<>Mid-Article Image <span style={{fontSize:"11px",opacity:.5}}>(middle of the text, or where you type <code>{"<!-- mid-image -->"}</code>)</span></>} value={form.mid_image_url} onChange={(v) => setF("mid_image_url", v)} />
             <ImageUploadField label={<>Infographic <span style={{fontSize:"11px",opacity:.5}}>(summary visual at end)</span></>} value={form.infographic_url} onChange={(v) => setF("infographic_url", v)} />
           </div>
           <div className="adm-field">

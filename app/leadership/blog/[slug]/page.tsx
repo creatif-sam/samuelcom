@@ -6,6 +6,7 @@ import { createAnonClient } from "@/lib/supabase/anon";
 import { SiteFooter } from "@/components/organisms/SiteFooter";
 import { Navbar } from "@/components/organisms/Navbar";
 import { PostCover } from "@/components/molecules/PostCover";
+import { PostBody } from "@/components/molecules/PostBody";
 
 export const revalidate = 300;
 
@@ -107,17 +108,7 @@ export default async function LeadershipPostPage(
             </div>
           )}
 
-          {post.content && (
-            <div
-              className="lb-art-body"
-              dangerouslySetInnerHTML={{ __html: post.content }}
-            />
-          )}
-
-          {post.mid_image_url && (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img className="lb-art-mid-img" src={post.mid_image_url} alt="" loading="lazy" decoding="async" />
-          )}
+          <PostBody content={post.content} midImageUrl={post.mid_image_url} bodyClass="lb-art-body" imageClass="lb-art-mid-img" />
 
           {post.photo_attachments && post.photo_attachments.length > 0 && (
             <div className="lb-photos">

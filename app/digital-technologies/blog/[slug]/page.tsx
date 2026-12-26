@@ -6,6 +6,7 @@ import { createAnonClient } from "@/lib/supabase/anon";
 import { SiteFooter } from "@/components/organisms/SiteFooter";
 import { Navbar } from "@/components/organisms/Navbar";
 import { PostCover } from "@/components/molecules/PostCover";
+import { PostBody } from "@/components/molecules/PostBody";
 
 export const revalidate = 300;
 
@@ -111,19 +112,7 @@ export default async function DigitalTechnologiesPostPage(
             </div>
           )}
 
-          {/* Body content */}
-          {post.content && (
-            <div
-              className="ib-art-body"
-              dangerouslySetInnerHTML={{ __html: post.content }}
-            />
-          )}
-
-          {/* Mid-article image */}
-          {post.mid_image_url && (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img className="ib-art-mid-img" src={post.mid_image_url} alt="" loading="lazy" decoding="async" />
-          )}
+          <PostBody content={post.content} midImageUrl={post.mid_image_url} bodyClass="ib-art-body" imageClass="ib-art-mid-img" />
 
           {/* Photo attachments */}
           {post.photo_attachments && post.photo_attachments.length > 0 && (
