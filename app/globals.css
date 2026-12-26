@@ -2182,6 +2182,16 @@ body {
   gap: 10px;
 }
 
+/* Quick links: two columns of three, filled top to bottom */
+.sf-links-list--split {
+  display: grid;
+  grid-template-rows: repeat(3, auto);
+  grid-auto-flow: column;
+  grid-auto-columns: max-content;
+  column-gap: 40px;
+  row-gap: 10px;
+}
+
 /* Footer social icons (brand marks from components/molecules/socialLinks.tsx) */
 .sf-social-icons {
   list-style: none;
@@ -2337,6 +2347,7 @@ body {
     grid-template-columns: 1fr 1fr;
     gap: 36px 24px;
   }
+  .sf-links-list--split { column-gap: 24px; }
   .sf-col-contact {
     grid-column: 1 / -1;
     order: 1;

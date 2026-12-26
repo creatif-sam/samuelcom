@@ -130,7 +130,7 @@ export function SiteFooter() {
 
         <nav className="sf-links-col" aria-label="Footer">
           <h5 className="sf-links-label">Quick links</h5>
-          <ul className="sf-links-list">
+          <ul className="sf-links-list sf-links-list--split">
             {quickLinks.map((link) => (
               <li key={link.href}>
                 <Link href={link.href} className="sf-link">{link.label}</Link>
