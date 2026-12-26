@@ -107,13 +107,24 @@ export function SiteFooter() {
       {/* ── FOOTER LINKS: brand | quick links | contact | follow ── */}
       <div className="sf-main">
         <div className="sf-brand">
-          <Image
-            src="/logo-full.png"
-            alt="Samuel Kobina Gyasi"
-            width={468}
-            height={480}
-            className="sf-brand-logo-img"
-          />
+          <Link href="/" className="sf-brand-logo" aria-label="Samuel Kobina Gyasi, home">
+            <Image
+              src="/logo-name-on-dark.png"
+              alt=""
+              width={1200}
+              height={331}
+              sizes="240px"
+              className="sf-brand-logo-img sf-brand-logo-img--dark"
+            />
+            <Image
+              src="/logo-name.png"
+              alt=""
+              width={1200}
+              height={331}
+              sizes="240px"
+              className="sf-brand-logo-img sf-brand-logo-img--light"
+            />
+          </Link>
           <p className="sf-brand-tagline">Refined by Purpose. Working to Transform.</p>
         </div>
 

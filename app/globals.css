@@ -2138,10 +2138,16 @@ body {
   gap: 12px;
 }
 
+.sf-brand-logo { display: inline-block; align-self: flex-start; border-radius: 4px; }
+.sf-brand-logo:focus-visible { outline: 2px solid #9aa8ff; outline-offset: 6px; }
 .sf-brand-logo-img {
-  width: 84px;
+  width: 220px;
+  max-width: 100%;
   height: auto;
 }
+.sf-brand-logo-img--light { display: none; }
+.light .sf-brand-logo-img--dark { display: none; }
+.light .sf-brand-logo-img--light { display: block; }
 
 .sf-brand-tagline {
   font-family: var(--font-body);
