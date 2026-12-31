@@ -1,17 +1,19 @@
 import { NextRequest, NextResponse } from "next/server";
+import { isAdmin } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
 
-async function requireAuth() {
+async function requireAdmin() {
   const supabase = await createClient();
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  if (!user) return { supabase: null, user: null };
+  if (!user || !(await isAdmin(supabase, user.id)))
+    return { supabase: null, user: null };
   return { supabase, user };
 }
 
 export async function GET() {
-  const { supabase } = await requireAuth();
+  const { supabase } = await requireAdmin();
   if (!supabase)
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
@@ -25,7 +27,7 @@ export async function GET() {
 }
 
 export async function POST(req: NextRequest) {
-  const { supabase } = await requireAuth();
+  const { supabase } = await requireAdmin();
   if (!supabase)
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
@@ -60,7 +62,7 @@ export async function POST(req: NextRequest) {
 }
 
 export async function DELETE(req: NextRequest) {
-  const { supabase } = await requireAuth();
+  const { supabase } = await requireAdmin();
   if (!supabase)
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
